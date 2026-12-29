@@ -17,6 +17,14 @@ async page=>{
     const scale=canvas.clientHeight/(2*lensScale(canvas.clientWidth/canvas.clientHeight)*Math.hypot(...sub(c.at,c.eye)));
     return [Math.round(-dot(delta,r)*scale+1e-6),Math.round(dot(delta,u)*scale),Math.hypot(...sub(delta,sub(cam.at,c.at)))<1e-6,Math.hypot(...sub(cam.at,c.at))<1e-6,Math.hypot(...delta)<1e-6];
   },before);
+  if(test==="left"||test==="right"){
+   const delta=await page.evaluate(c=>{
+    const d=sub(c.at,c.eye),[yaw,pitch]=angles();
+    return [yaw-Math.atan2(d[0],-d[2]),pitch-Math.asin(d[1]/Math.hypot(...d))];
+   },before);
+   const expected=test==="left"?[-.264,-.128]:[-.33,.16];
+   if(delta.some((v,i)=>Math.abs(v-expected[i])>1e-6))throw Error(test+JSON.stringify(delta));
+  }
   drags.push([test,...result]);
   if((test==="shift"||test==="middle")&&result.slice(0,3).join(",")!=="149,90,true")throw Error(test+JSON.stringify(result));
   if((test==="left"&&!result[3])||(test==="right"&&!result[4]))throw Error("rotation regression");

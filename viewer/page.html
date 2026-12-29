@@ -45,24 +45,26 @@ dialog.panel{color:#eefafc;width:min(420px,92vw);padding:24px;background:#0e3041
 #sourcebox a{text-underline-offset:3px}
 #sourcebox p{font-size:13px;margin-bottom:0}
 dialog.panel{overflow:auto;overscroll-behavior:contain}
-footer{bottom:max(5px,env(safe-area-inset-bottom))}
-#sources{min-height:32px;font-size:12px;padding:0 12px;gap:5px}
-#sources span:first-child{font-size:16px}
-#bar{bottom:max(44px,calc(39px + env(safe-area-inset-bottom)))}
-@media(max-height:500px){footer{display:flex;top:66px;bottom:auto;right:auto}#alt{display:none}#bar{bottom:9px}}
+footer{justify-content:flex-end;bottom:max(9px,env(safe-area-inset-bottom))}
+#sources{height:44px;font-size:13px;padding:0 13px;gap:6px;border-radius:14px}
+#sources span:first-child{font-size:19px}
+@media(max-width:770px){#sources{width:44px;padding:0}#sources span:last-child{display:none}}
+
+
 @media(max-width:650px){#tour{padding:0 10px;gap:5px}.title{max-width:155px}dialog.panel{padding:16px}#alt{letter-spacing:0}}
-@media(max-width:365px){#tour svg{display:none}.title{font-size:14px;max-width:132px}}
+@media(max-width:410px){#tour svg{display:none}.title{font-size:14px;max-width:132px}}
+@media(max-width:365px){header{left:8px;right:8px}header .row{gap:4px}#tour{padding:0 7px;font-size:12px}#sources,#help{width:40px}.title{font-size:13px;max-width:115px}}
 </style>
 </head>
 <body><canvas id="scene" aria-label="Interactive 3D model of the City of Arts and Sciences" tabindex="0"></canvas>
 <div id="ui">
 <div id="track"><div id="progress"></div></div>
 <header><div class="brand"><svg viewBox="0 0 58 44"><path d="M2 32H56M5 32Q28 -17 53 32M10 32Q26 0 49 32M16 32Q25 13 44 32M8 37H50M16 41H42"/></svg><div><div class="city">València</div><div class="title">Ciutat de les Arts i les Ciències</div></div></div>
-<div class="row"><button id="tour"></button><button id="help" class="panel square" aria-label="Controls and settings" title="Controls and settings (?)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 3v.1"/></svg></button><button id="full" class="panel square" aria-label="Toggle fullscreen" title="Fullscreen (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button></div></header>
+<div class="row"><button id="tour"></button><button id="sources" class="panel" aria-label="Sources and credits" aria-haspopup="dialog" aria-controls="sourcebox" title="Sources and credits"><span aria-hidden="true">©</span><span>Sources</span></button><button id="help" class="panel square" aria-label="Controls and settings" title="Controls and settings (?)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 3v.1"/></svg></button><button id="full" class="panel square" aria-label="Toggle fullscreen" title="Fullscreen (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button></div></header>
 <div id="side"><button class="panel" id="compass" aria-label="Face north" title="Face north"><div id="needle"><svg viewBox="0 0 28 40" stroke="none"><text x="14" y="10" font-size="10" font-weight="700" fill="#fff" text-anchor="middle" stroke="none">N</text><path d="M14 13L20 25L14 23L8 25Z" fill="#a5ffde" stroke="none"/><path d="M14 34L20 25L14 23L8 25Z" fill="#809ba8" stroke="none"/></svg></div></button><div class="panel"><button class="square" id="plus" title="Move closer" aria-label="Move closer"><svg viewBox="0 0 24 24"><path d="M5 12H19M12 5V19"/></svg></button><button class="square" id="minus" title="Move back" aria-label="Move back"><svg viewBox="0 0 24 24"><path d="M5 12H19"/></svg></button></div></div>
 <div id="touch" class="panel"></div>
 <div id="bar"><div id="hint"></div><button id="tiles" class="panel" title="Toggle ceramic detail (T)" hidden>Inspect trencadís</button><nav class="panel" id="park" hidden aria-label="Oceanogràfic views"></nav><nav class="panel" id="nav" aria-label="Jump to a landmark"></nav></div>
-<footer><button id="sources" class="panel" aria-haspopup="dialog" aria-controls="sourcebox" title="Sources and credits"><span aria-hidden="true">©</span><span>Sources</span></button><span class="mono" id="alt"></span></footer>
+<footer><span class="mono" id="alt"></span></footer>
 </div>
 <dialog id="helpbox" class="panel" aria-labelledby="helpTitle"><div class="row"><h2 id="helpTitle">Flight controls</h2><button class="square" id="close" aria-label="Close">✕</button></div>
 <dl><dt>Drag</dt><dd>Orbit the focal point</dd><dt>Middle drag / Shift + drag</dt><dd>Pan the view</dd><dt>Right drag / arrows</dt><dd>Look around</dd><dt>Wheel / pinch</dt><dd>Fly forward or back, past the orbit target</dd><dt>W S / A D</dt><dd>Fly forward, back / strafe</dd><dt>Q / E</dt><dd>Descend / climb</dd><dt>Shift</dt><dd>Fly faster</dd><dt>0 / 1–7</dt><dd>Overview / landmarks</dd><dt>T</dt><dd>Inspect trencadís where available</dd><dt>Space / Esc</dt><dd>Play or pause / exit tour</dd><dt>F / H</dt><dd>Fullscreen / hide controls</dd></dl>

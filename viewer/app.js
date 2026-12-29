@@ -211,7 +211,8 @@ canvas.onpointermove=e=>{
  }
  canvas.style.cursor='';
  const look=!!(e.buttons&2);
- rotate((old[0]-pos[0])*.005,(pos[1]-old[1])*(look?.004:-.004),look);
+ const sweep=look?1:.8;
+ rotate((old[0]-pos[0])*.005*sweep,(pos[1]-old[1])*(look?.004:-.004)*sweep,look);
 };
 canvas.onlostpointercapture=canvas.onpointercancel=canvas.onpointerup=e=>{pointers.delete(e.pointerId);canvas.style.cursor=''};
 canvas.addEventListener('wheel',e=>{

@@ -15,7 +15,7 @@ async page=>{
   await page.waitForFunction(()=>document.querySelector('#load').hidden,null,{timeout:45000});
   const state=await page.evaluate(()=>{
     const rect=sel=>document.querySelector(sel).getBoundingClientRect();
-    return [document.documentElement.lang,$('tour').innerText,$('sourcesTitle').textContent,$('hint').textContent,$('alt').textContent,rect('.brand').right<=rect('#tour').left,rect('#help').right<=innerWidth,rect('#sources').bottom<=innerHeight,$('nav').innerText,$('park').textContent]
+    return [document.documentElement.lang,$('tour').innerText,$('sourcesTitle').textContent,$('hint').textContent,$('alt').textContent,rect('.brand').right<=rect('#tour').left,rect('#help').right<=innerWidth,$('sources').closest('header')!==null&&rect('#sources').top===rect('#tour').top&&rect('#sources').right<=rect('#help').left,$('nav').innerText,$('park').textContent]
   });
   if(state[0]!==lang||state[1]!==tour||state[2]!==credit||state.slice(5,8).includes(false))throw Error(JSON.stringify(state));
   await page.click('#sources');
