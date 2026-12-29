@@ -34,7 +34,7 @@ dialog.panel{color:#eefafc;width:min(420px,92vw);padding:24px;background:#0e3041
 [hidden]{display:none!important}
 @media(max-width:900px){nav button{padding:0 10px;font-size:12px;flex-direction:column;gap:3px;min-height:56px}header{top:14px}.brand{gap:9px}.brand svg{width:38px}.title{max-width:245px}#hint{font-size:11px}footer{font-size:10px}}
 @media(max-width:650px){.brand svg,#full{display:none}.city{font-size:10px}.title{font-size:15px;max-width:165px;line-height:1.12;margin-top:4px}header,footer{left:14px;right:14px}.row{gap:6px}#tour{padding:0 12px;font-size:13px}#bar{bottom:36px}nav{width:max-content;max-width:94vw}nav button{font-size:11px;padding:0 9px}#hint{max-width:94vw;text-align:center}#side{right:12px}footer{font-size:9px}.mono{letter-spacing:0}}
-@media(pointer:coarse){#touch{display:grid;grid-template-columns:repeat(3,40px);gap:2px;position:absolute;left:12px;bottom:150px;padding:4px;pointer-events:auto;touch-action:none}#touch button{padding:0}#touch button:active{background:#adf2dc;color:#0b3145}}
+@media(pointer:coarse){#touch{display:grid;grid-template-columns:repeat(3,40px);gap:2px;position:absolute;left:12px;bottom:150px;padding:4px;pointer-events:auto;touch-action:none}#touch button{padding:0;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}#touch button:active{background:#adf2dc;color:#0b3145}}
 @media(max-height:500px){#hint,#compass,footer{display:none}#bar{bottom:9px}header{top:8px}#touch{bottom:84px}nav button{min-height:38px;flex-direction:row}nav button svg{display:none}}
 #tiles{font-size:12px;min-height:34px;background:#113547e8;color:#dafff1}#tiles:hover{background:#1b5264}#park{border-radius:15px}#park button{font-size:12px;padding:0 12px;min-height:32px}
 @media(max-width:650px){#park button{font-size:10px;padding:0 6px}#touch{bottom:193px}}
@@ -93,8 +93,9 @@ footer{justify-content:flex-end;bottom:max(9px,env(safe-area-inset-bottom))}
 'use strict';
 const $=id=>document.getElementById(id),canvas=$('scene');
 function fail(e){$('load').hidden=false;$('status').textContent=e.message||String(e);console.error(e)}
-window.addEventListener('error',e=>fail(e.error||e.message));
-window.addEventListener('unhandledrejection',e=>fail(e.reason));
+// Browser scripts can also raise window errors. Only replace the scene during loading.
+window.addEventListener('error',e=>{if(!$('load').hidden)fail(e.error||e.message)});
+window.addEventListener('unhandledrejection',e=>{if(!$('load').hidden)fail(e.reason)});
 @@locale@@
 @@renderer@@
 @@app@@

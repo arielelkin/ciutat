@@ -235,6 +235,8 @@ for(const [button,box,close] of [['help','helpbox','close'],['sources','sourcebo
 }
 $('full').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>hint(tr('Fullscreen unavailable')))};
 if(!document.fullscreenEnabled)$('full').hidden=true;
+$('touch').oncontextmenu=e=>e.preventDefault();
+$('touch').addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
 for(let [letter,symbol,label] of [['Q','−','Descend'],['W','↑','Forward'],['E','+','Climb'],['A','←','Left'],['S','↓','Back'],['D','→','Right']]){
  const b=document.createElement('button');b.textContent=symbol;b.setAttribute('aria-label',tr(label));
  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys.add('Key'+letter)};
