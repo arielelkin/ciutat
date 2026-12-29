@@ -71,6 +71,7 @@ const translations={
  'Further references':['Otras referencias','Altres referències'],
  'Sources':['Fuentes','Fonts'],
  'Sources and credits':['Fuentes y créditos','Fonts i crèdits'],
+ 'View source code on GitHub':['Ver el código fuente en GitHub','Mostra el codi font a GitHub'],
  'Map data':['Cartografía','Cartografia'],
  'OpenStreetMap contributors':['colaboradores de OpenStreetMap','col·laboradors d’OpenStreetMap'],
  'Aerial imagery and elevation':['Ortofotos y altitudes','Ortofotos i altituds'],
