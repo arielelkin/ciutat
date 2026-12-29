@@ -1,0 +1,6 @@
+.cloudflare/
+.playwright-cli/
+dist/
+__pycache__/
+*.blend1
+gdilla-1016-draft.md

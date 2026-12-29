@@ -1,0 +1,17 @@
+### Verdict: **PASS** (for a local exterior architectural study)
+
+All previous geometry, registration, topology, and validation blockers are resolved and verified against the updated generators, headless test logs, and Cycles renders.
+
+### Code-Verified Resolutions & Disputed Claims
+- **Cross-Model Coplanarity (`contacts.py`, `site_probe.py`, `umbracle.py`, `agora.py`, `assut.py`)**: `contacts.json` (`{}`) confirms zero positive-area near-parallel overlaps (`dot > 0.999`, `≤ 2 cm`) across all component pairs in `ciutat.glb`. Code inspection confirms the earlier review's claim that `Street` paved over the Umbracle was false: `site_build.py:135` already excluded `[-74.52, 285.48] × [-125.5, -78.3]` (`upper_hits: 0` across 16,920 rays). `umbracle.py:216–218` now strips the three shared boundary walls and scales its base to `World Z = +0.199 m` (clear of `+0.25 m`), `agora.py:42` drops `seal_z` to `-0.10 m`, `palau.py:106` lands its western ties (`+0.60 m`) inside an embedded `+0.65 m` seat, and `assut.py:55,58,72` shares the `w738978514` joint and extends pier/mast bases to `-0.25 m`.
+- **Àgora End Returns (`agora.py:100`, `palau_agora_checks.py`)**: `palau-carbon.md` is mathematically correct on the disputed normal claim—constant-`Y` pocket returns have normals parallel to `Y` (`X = Z = 0`), not zero `Y`. Explicit `[::-end*s]` winding and closed 6-face `Crown` plates yield `0` boundary, non-manifold, or misoriented half-edges across `agora.glb`.
+- **Arcade, Stairs, I-Beams & Audits (`levels.py:37`, `museu.py:219`, `umbracle.py:108`, `integrity.py`)**: Continuous scaling (`(z - 0.25) / 6.75`) eliminates the western arcade cusps (all 38 profiles strictly monotonic). Both 99-step Museu flights land cleanly on `+0.25 m` `Limestone`, all 96 Umbracle spiral treads pass world-space raycasts (`museu-check.py --site`), Umbracle I-beam webs are centered (`±0.0105 m`) with area-verified 10-triangle caps, `compare.py:53` separates podium- vs pool-referenced Umbracle heights, and `integrity.py` verifies per-landmark centroids, missing-roof rejection, `5 m`/`3°` perturbations, and ODbL/PNOA credits across all 13 GLBs (`ciutat-distant.glb`: 173,194 triangles vs 648,542 close).
+- **Survey/Photo Tradeoffs**: Centering L'Hemisfèric's 32 m hemisphere near pool zero, retaining Palau's 65.7 m visible shell (53% nadir garden visibility in `plan_probe.py`), and keeping Museu's dry northern terrace (`0` basin hits across 1,460 probes) are well-evidenced study choices.
+
+### Real Blockers for Local Study
+None.
+
+### Optional Refinements & In-Engine Integration Work
+1. **OpenCities Alpha Sorting (`hemisferic.py:17,104`)**: Unlike `museu`, `palau`, and `agora` (now opaque PBR glass), `hemisferic.glb` still merges double-sided curved glazing into single `BLENDED` meshes (`alpha = 0.21, 0.48`), requiring depth-sort verification in OpenCities.
+2. **Smooth-Shaded Rims (`palau.py:67,208`)**: Applying `SOLIDIFY` to `use_smooth=True` shells without auto-smooth/sharp-angle splitting softens 90° shell and apron rims (`palau-preview.png`).
+3. **Minor Site/Envelope Approximations**: One circular tree disc south of Àgora (`site_build.py:98`) clips the SW basin coping (`plan.png`); Hemisfèric's `|x| = 36..40 m` clerestory-to-fork gap (`hemisferic.py:127`), Àgora's unribbed end hoods beyond `|y| = 40 m`, and base-map projection/terrain deduplication remain optional polish or engine-side tasks.

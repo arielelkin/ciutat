@@ -1,0 +1,86 @@
+14:43:07 | INFO: Data are loaded, start creating Blender stuff
+14:43:07 | INFO: Blender create Mesh node agora__Aluminium
+14:43:07 | INFO: Blender create Mesh node agora__Crown
+14:43:07 | INFO: Blender create Mesh node agora__Dark bronze
+14:43:07 | INFO: Blender create Mesh node agora__Indigo steel
+14:43:07 | INFO: Blender create Mesh node agora__Lobby glass
+14:43:07 | INFO: Blender create Mesh node agora__Solar glass
+14:43:07 | INFO: Blender create Mesh node agora__Trencadis blue Agora
+14:43:07 | INFO: Blender create Mesh node assut__Asphalt
+14:43:07 | INFO: Blender create Mesh node assut__Cable sleeves
+14:43:07 | INFO: Blender create Mesh node assut__Concrete.002
+14:43:07 | INFO: Blender create Mesh node assut__Cycle tracks
+14:43:07 | INFO: Blender create Mesh node assut__White painted steel
+14:43:07 | INFO: Blender create Mesh node hemisferic__Blue glazing
+14:43:07 | INFO: Blender create Mesh node hemisferic__Coated roof panels
+14:43:07 | INFO: Blender create Mesh node hemisferic__Concrete.001
+14:43:07 | INFO: Blender create Mesh node hemisferic__Moving glass
+14:43:07 | INFO: Blender create Mesh node hemisferic__Pale limestone
+14:43:07 | INFO: Blender create Mesh node hemisferic__Porcelain
+14:43:07 | INFO: Blender create Mesh node hemisferic__Recess
+14:43:07 | INFO: Blender create Mesh node hemisferic__Trencadis white Hemisferic
+14:43:07 | INFO: Blender create Mesh node museu__Ceramic
+14:43:07 | INFO: Blender create Mesh node museu__Glazing
+14:43:07 | INFO: Blender create Mesh node museu__Plaza
+14:43:07 | INFO: Blender create Mesh node museu__Roof
+14:43:07 | INFO: Blender create Mesh node museu__Shadow
+14:43:07 | INFO: Blender create Mesh node museu__Silver
+14:43:07 | INFO: Blender create Mesh node ocean_site__Bark
+14:43:07 | INFO: Blender create Mesh node ocean_site__Basalt
+14:43:07 | INFO: Blender create Mesh node ocean_site__Concrete.003
+14:43:07 | INFO: Blender create Mesh node ocean_site__Granite
+14:43:07 | INFO: Blender create Mesh node ocean_site__Grey steel
+14:43:07 | INFO: Blender create Mesh node ocean_site__Lago vivo
+14:43:07 | INFO: Blender create Mesh node ocean_site__Ocean pools
+14:43:07 | INFO: Blender create Mesh node ocean_site__Olive
+14:43:07 | INFO: Blender create Mesh node ocean_site__Palm.001
+14:43:07 | INFO: Blender create Mesh node ocean_site__Pine
+14:43:07 | INFO: Blender create Mesh node ocean_site__Planting
+14:43:07 | INFO: Blender create Mesh node ocean_site__Sand
+14:43:07 | INFO: Blender create Mesh node ocean_site__Tarmac
+14:43:07 | INFO: Blender create Mesh node ocean_site__Terra cotta
+14:43:07 | INFO: Blender create Mesh node ocean_site__Timber
+14:43:07 | INFO: Blender create Mesh node ocean_site__Turia channel
+14:43:07 | INFO: Blender create Mesh node oceanografic__OC Alloy
+14:43:07 | INFO: Blender create Mesh node oceanografic__OC Azure
+14:43:07 | INFO: Blender create Mesh node oceanografic__OC Blue
+14:43:07 | INFO: Blender create Mesh node oceanografic__OC Canopy
+14:43:07 | INFO: Blender create Mesh node oceanografic__OC Glass
+14:43:07 | INFO: Blender create Mesh node oceanografic__OC Ice
+14:43:07 | INFO: Blender create Mesh node oceanografic__OC Lining
+14:43:07 | INFO: Blender create Mesh node oceanografic__OC Panel
+14:43:07 | INFO: Blender create Mesh node oceanografic__OC Pewter
+14:43:07 | INFO: Blender create Mesh node oceanografic__OC Shade
+14:43:07 | INFO: Blender create Mesh node oceanografic__OC Shell
+14:43:07 | INFO: Blender create Mesh node oceanografic__OC Stone
+14:43:08 | INFO: Blender create Mesh node palau__Deep blue
+14:43:08 | INFO: Blender create Mesh node palau__Feather
+14:43:08 | INFO: Blender create Mesh node palau__Formwork
+14:43:08 | INFO: Blender create Mesh node palau__Painted white
+14:43:08 | INFO: Blender create Mesh node palau__Sea glass
+14:43:08 | INFO: Blender create Mesh node palau__Trencadis white Palau
+14:43:08 | INFO: Blender create Mesh node site__Canopy
+14:43:08 | INFO: Blender create Mesh node site__Concrete
+14:43:08 | INFO: Blender create Mesh node site__Granite paving
+14:43:08 | INFO: Blender create Mesh node site__Ivory coping
+14:43:08 | INFO: Blender create Mesh node site__Limestone
+14:43:08 | INFO: Blender create Mesh node site__Park margin
+14:43:08 | INFO: Blender create Mesh node site__Reflecting basins
+14:43:08 | INFO: Blender create Mesh node site__Road deck
+14:43:08 | INFO: Blender create Mesh node site__Tree trunks
+14:43:08 | INFO: Blender create Mesh node umbracle__Ceramic.001
+14:43:08 | INFO: Blender create Mesh node umbracle__Earth
+14:43:08 | INFO: Blender create Mesh node umbracle__Laurel
+14:43:08 | INFO: Blender create Mesh node umbracle__Palm
+14:43:08 | INFO: Blender create Mesh node umbracle__Pistachio
+14:43:08 | INFO: Blender create Mesh node umbracle__Shade
+14:43:08 | INFO: Blender create Mesh node umbracle__Stone
+14:43:08 | INFO: Blender create Mesh node umbracle__Teak
+14:43:08 | INFO: Blender create Mesh node umbracle__Trencadis white Umbracle
+14:43:08 | INFO: Blender create Mesh node umbracle__Trunk
+14:43:08 | INFO: glTF import finished in 1.57s
+Tour check tour.json 1354 0 []
+Tour check portrait.json 1354 0 []
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit

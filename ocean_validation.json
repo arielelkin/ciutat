@@ -1,0 +1,784 @@
+{
+  "materials": {
+    "Bark": 3340,
+    "Basalt": 3190,
+    "Concrete": 2009,
+    "Granite": 2849,
+    "Grey steel": 3400,
+    "Lago vivo": 529,
+    "Ocean pools": 147,
+    "Olive": 11336,
+    "Palm": 3952,
+    "Pine": 19448,
+    "Planting": 1458,
+    "Sand": 27,
+    "Tarmac": 1189,
+    "Terra cotta": 1866,
+    "Timber": 855,
+    "Turia channel": 20
+  },
+  "triangles": 55615,
+  "duplicates": 0,
+  "bounds": [
+    [
+      480.0,
+      970.0
+    ],
+    [
+      -112.0,
+      293.0
+    ],
+    [
+      -1.0,
+      12.9845
+    ]
+  ],
+  "probes": {
+    "(548, 22)": [
+      4.25,
+      "Granite"
+    ],
+    "(662, 9)": [
+      4.25,
+      "Granite"
+    ],
+    "(695, 72)": [
+      4.25,
+      "Granite"
+    ],
+    "(732, 141)": [
+      4.25,
+      "Granite"
+    ],
+    "(840, 133)": [
+      4.0,
+      "Ocean pools"
+    ],
+    "(843, 176)": [
+      4.0,
+      "Ocean pools"
+    ],
+    "(866, 16)": [
+      2.1,
+      "Planting"
+    ],
+    "(695, 29)": [
+      4.0,
+      "Lago vivo"
+    ],
+    "(641, 78)": [
+      4.25,
+      "Granite"
+    ],
+    "(606, 16)": [
+      4.0,
+      "Lago vivo"
+    ],
+    "(638, 168)": [
+      -0.7,
+      "Turia channel"
+    ],
+    "(666, -57)": [
+      2.992,
+      "Tarmac"
+    ],
+    "(790, 60)": [
+      4.25,
+      "Granite"
+    ],
+    "(590, 36)": [
+      4.25,
+      "Terra cotta"
+    ],
+    "(662, 100)": [
+      4.25,
+      "Terra cotta"
+    ],
+    "(800, 35)": [
+      9.312,
+      "Pine"
+    ],
+    "(812, 240)": [
+      4.25,
+      "Planting"
+    ],
+    "(860, 9)": [
+      2.1,
+      "Planting"
+    ],
+    "(635, 160)": [
+      4.25,
+      "Planting"
+    ],
+    "(690, 205)": [
+      -0.7,
+      "Turia channel"
+    ]
+  },
+  "road_seam": [
+    [
+      [
+        5.0,
+        "Limestone"
+      ],
+      [
+        5.0,
+        "Planting"
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    [
+      [
+        5.0,
+        "Road deck"
+      ],
+      [
+        5.0,
+        "Tarmac"
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    [
+      [
+        5.0,
+        "Road deck"
+      ],
+      [
+        5.0,
+        "Tarmac"
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    [
+      [
+        5.0,
+        "Road deck"
+      ],
+      [
+        5.0,
+        "Tarmac"
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    [
+      [
+        5.0,
+        "Road deck"
+      ],
+      [
+        5.0,
+        "Tarmac"
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    [
+      [
+        5.0,
+        "Road deck"
+      ],
+      [
+        5.0,
+        "Tarmac"
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    [
+      [
+        5.0,
+        "Road deck"
+      ],
+      [
+        5.0,
+        "Tarmac"
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    [
+      [
+        5.0,
+        "Road deck"
+      ],
+      [
+        5.0,
+        "Tarmac"
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    [
+      [
+        5.0,
+        "Road deck"
+      ],
+      [
+        5.0,
+        "Tarmac"
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    [
+      [
+        5.0,
+        "Road deck"
+      ],
+      [
+        5.0,
+        "Tarmac"
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    [
+      [
+        5.0,
+        "Limestone"
+      ],
+      [
+        5.0,
+        "Planting"
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    [
+      [
+        5.0,
+        "Limestone"
+      ],
+      [
+        5.0,
+        "Planting"
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    [
+      [
+        5.0,
+        "Limestone"
+      ],
+      [
+        5.0,
+        "Planting"
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    [
+      [
+        5.0,
+        "Limestone"
+      ],
+      [
+        5.0,
+        "Planting"
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    [
+      [
+        5.0,
+        "Limestone"
+      ],
+      [
+        5.0,
+        "Planting"
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ]
+  ],
+  "wall_seam": [
+    [
+      [
+        0.25,
+        "Park margin"
+      ],
+      [
+        4.25,
+        "Planting"
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    [
+      [
+        0.25,
+        "Park margin"
+      ],
+      [
+        4.25,
+        "Planting"
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    [
+      [
+        0.25,
+        "Park margin"
+      ],
+      [
+        4.25,
+        "Planting"
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    [
+      [
+        0.25,
+        "Park margin"
+      ],
+      [
+        4.25,
+        "Planting"
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    [
+      [
+        0.25,
+        "Park margin"
+      ],
+      [
+        4.25,
+        "Planting"
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    [
+      [
+        0.25,
+        "Park margin"
+      ],
+      [
+        4.25,
+        "Planting"
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    [
+      [
+        0.25,
+        "Park margin"
+      ],
+      [
+        4.25,
+        "Planting"
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    [
+      [
+        0.25,
+        "Granite paving"
+      ],
+      [
+        4.25,
+        "Planting"
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    [
+      [
+        0.25,
+        "Granite paving"
+      ],
+      [
+        4.25,
+        "Planting"
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    [
+      [
+        0.25,
+        "Granite paving"
+      ],
+      [
+        4.25,
+        "Planting"
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    [
+      [
+        0.25,
+        "Granite paving"
+      ],
+      [
+        4.25,
+        "Planting"
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    [
+      [
+        0.25,
+        "Granite paving"
+      ],
+      [
+        4.25,
+        "Planting"
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    [
+      [
+        0.25,
+        "Park margin"
+      ],
+      [
+        4.25,
+        "Planting"
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    [
+      [
+        0.25,
+        "Park margin"
+      ],
+      [
+        4.25,
+        "Planting"
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    [
+      [
+        0.25,
+        "Park margin"
+      ],
+      [
+        4.25,
+        "Planting"
+      ],
+      [
+        null,
+        null
+      ],
+      [
+        null,
+        null
+      ]
+    ]
+  ],
+  "tabs": [
+    [
+      23433783,
+      273,
+      [
+        838,
+        144
+      ]
+    ],
+    [
+      194346759,
+      54,
+      [
+        827,
+        168
+      ]
+    ],
+    [
+      194346760,
+      68,
+      [
+        861,
+        161
+      ]
+    ],
+    [
+      194346761,
+      134,
+      [
+        843,
+        171
+      ]
+    ],
+    [
+      437061659,
+      121,
+      [
+        755,
+        32
+      ]
+    ],
+    [
+      454324302,
+      30,
+      [
+        594,
+        24
+      ]
+    ],
+    [
+      454324303,
+      62,
+      [
+        610,
+        51
+      ]
+    ],
+    [
+      454324305,
+      14,
+      [
+        577,
+        45
+      ]
+    ],
+    [
+      1111483948,
+      45,
+      [
+        713,
+        5
+      ]
+    ],
+    [
+      1111483949,
+      50,
+      [
+        617,
+        -28
+      ]
+    ],
+    [
+      1111564649,
+      15,
+      [
+        620,
+        50
+      ]
+    ],
+    [
+      454324308,
+      458,
+      [
+        583,
+        8
+      ]
+    ],
+    [
+      454324307,
+      470,
+      [
+        630,
+        57
+      ]
+    ],
+    [
+      454324306,
+      311,
+      [
+        670,
+        64
+      ]
+    ],
+    [
+      454324304,
+      1109,
+      [
+        725,
+        45
+      ]
+    ]
+  ]
+}

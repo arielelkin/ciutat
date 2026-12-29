@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,"><title>València · Ciutat de les Arts i les Ciències</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#abc7d1;color:#fff;font:14px/1.35 Inter,system-ui,sans-serif;user-select:none}canvas{display:block;width:100vw;height:100dvh;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#ui{position:fixed;inset:0;pointer-events:none;background:linear-gradient(180deg,#0b30465e,transparent 19%,transparent 72%,#07233845)}
+button,dialog,select{pointer-events:auto;font:inherit}button{border:0;color:inherit;background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;font-weight:550;transition:background .18s, color .18s;min-height:40px;padding:0 13px;border-radius:12px}button:hover{background:#ffffff24}button:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:3px}svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header,.row,.brand,nav,footer{display:flex;align-items:center}header,footer{justify-content:space-between;position:absolute;left:2.6%;right:2.6%}header{top:max(22px,env(safe-area-inset-top))}.brand{gap:14px;text-shadow:0 1px 5px #16394e4a}.brand svg{width:56px;height:44px;stroke-width:1.55}.city{font-size:11px;text-transform:uppercase;letter-spacing:3.3px;font-weight:700}.title{font-size:clamp(16px,1.55vw,28px);font-weight:550;letter-spacing:-.7px}.panel{background:#102e3de8;border:1px solid #ffffff35;box-shadow:0 5px 22px #0e324525;backdrop-filter:blur(16px);border-radius:17px}
+.row{gap:7px}.square{padding:0;width:44px;height:44px;border-radius:14px}
+#tour{background:#abf5db;color:#123638;padding:0 19px;height:44px;border:0;border-radius:14px;box-shadow:0 5px 16px #11394a1a}#tour:hover{background:#d7ffec}#tour svg{fill:currentColor;stroke-width:0}
+#bar{position:absolute;bottom:max(38px,calc(15px + env(safe-area-inset-bottom)));display:flex;flex-direction:column;align-items:center;gap:12px;left:0;right:0}
+nav{padding:5px;max-width:95vw;pointer-events:auto;overflow:auto;scrollbar-width:none;gap:1px}nav button{font-size:13px;gap:7px;padding:0 14px}nav button[aria-current=true]{background:#e5fff6;color:#123943}nav button svg{width:24px;height:22px;stroke-width:1.45}
+#hint{font-weight:500;letter-spacing:.1px;font-size:12px;padding:7px 14px;color:#fff;background:#143b4cb8;border-radius:18px;transition:opacity .4s}
+footer{bottom:9px;font-size:11px;font-weight:500;text-shadow:0 1px 3px #002f49aa}.mono{font-variant-numeric:tabular-nums;letter-spacing:1px}
+#side{position:absolute;right:2.6%;top:46%;transform:translateY(-42%);flex-direction:column;display:flex;gap:9px;align-items:center}
+#side .panel{border-radius:22px}#compass{position:relative;width:49px;height:49px;padding:0;border-radius:50%}#needle{position:absolute;inset:0;display:grid;place-items:center}#needle svg{height:39px;width:28px}
+#helpbox{color:#eefafc;width:min(420px,92vw);padding:24px;background:#0e3041f7;border-radius:24px;user-select:text;max-height:88dvh}dialog::backdrop{background:#061a2b66;backdrop-filter:blur(6px)}h2{font-size:21px;font-weight:550;letter-spacing:-.5px;margin:0 auto 0 0}
+#helpbox p{color:#c4dbe2;font-size:13px;line-height:1.55}dl{display:grid;grid-template-columns:1fr 1.35fr;gap:12px 6px;font-size:13px;margin:18px 0}dd{margin:0;color:#d4eaee}dt{font-weight:600;color:#aeefd9}select{color:white;background:#143f51;padding:8px;border:1px solid #53707c;border-radius:8px;margin-left:auto}a{color:#a7f2de}#credits{border-top:1px solid #ffffff2b;margin-top:18px;padding-top:14px;font-size:11px;color:#bccfd7;line-height:1.6}
+#load{position:fixed;inset:0;display:grid;place-content:center;background:linear-gradient(155deg,#143e51,#0c2836);text-align:center;z-index:4;padding:30px}#load strong{font-size:28px;font-weight:500;letter-spacing:-1px}#status{margin-top:14px;color:#adf2dc;max-width:430px}#track{position:absolute;left:0;top:0;width:100%;height:4px}#progress{height:100%;background:#a5f8db;width:0}#touch{display:none}
+[hidden]{display:none!important}
+@media(max-width:900px){nav button{padding:0 10px;font-size:12px;flex-direction:column;gap:3px;min-height:56px}header{top:14px}.brand{gap:9px}.brand svg{width:38px}.title{max-width:245px}#hint{font-size:11px}footer{font-size:10px}}
+@media(max-width:650px){.brand svg,#full{display:none}.city{font-size:10px}.title{font-size:15px;max-width:165px;line-height:1.12;margin-top:4px}header,footer{left:14px;right:14px}.row{gap:6px}#tour{padding:0 12px;font-size:13px}#bar{bottom:36px}nav{width:max-content;max-width:94vw}nav button{font-size:11px;padding:0 9px}#hint{max-width:94vw;text-align:center}#side{right:12px}footer{font-size:9px}.mono{letter-spacing:0}}
+@media(pointer:coarse){#touch{display:grid;grid-template-columns:repeat(3,40px);gap:2px;position:absolute;left:12px;bottom:150px;padding:4px;pointer-events:auto;touch-action:none}#touch button{padding:0}#touch button:active{background:#adf2dc;color:#0b3145}}
+@media(max-height:500px){#hint,#compass,footer{display:none}#bar{bottom:9px}header{top:8px}#touch{bottom:84px}nav button{min-height:38px;flex-direction:row}nav button svg{display:none}}
+#tiles{font-size:12px;min-height:34px;background:#113547e8;color:#dafff1}#tiles:hover{background:#1b5264}#park{border-radius:15px}#park button{font-size:12px;padding:0 12px;min-height:32px}
+@media(max-width:650px){#park button{font-size:10px;padding:0 6px}#touch{bottom:193px}}
+@media(max-height:500px){#park button{min-height:28px}#touch{bottom:115px}}
+</style>
+<body><canvas id="scene" aria-label="Interactive 3D model of the City of Arts and Sciences" tabindex="0"></canvas>
+<div id="ui">
+<div id="track"><div id="progress"></div></div>
+<header><div class="brand"><svg viewBox="0 0 58 44"><path d="M2 32H56M5 32Q28 -17 53 32M10 32Q26 0 49 32M16 32Q25 13 44 32M8 37H50M16 41H42"/></svg><div><div class="city">València</div><div class="title">Ciutat de les Arts i les Ciències</div></div></div>
+<div class="row"><button id="tour"></button><button id="help" class="panel square" aria-label="Controls and settings" title="Controls and settings (?)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 3v.1"/></svg></button><button id="full" class="panel square" aria-label="Toggle fullscreen" title="Fullscreen (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button></div></header>
+<div id="side"><button class="panel" id="compass" aria-label="Face north" title="Face north"><div id="needle"><svg viewBox="0 0 28 40" stroke="none"><text x="14" y="10" font-size="10" font-weight="700" fill="#fff" text-anchor="middle" stroke="none">N</text><path d="M14 13L20 25L14 23L8 25Z" fill="#a5ffde" stroke="none"/><path d="M14 34L20 25L14 23L8 25Z" fill="#809ba8" stroke="none"/></svg></div></button><div class="panel"><button class="square" id="plus" title="Move closer" aria-label="Move closer"><svg viewBox="0 0 24 24"><path d="M5 12H19M12 5V19"/></svg></button><button class="square" id="minus" title="Move back" aria-label="Move back"><svg viewBox="0 0 24 24"><path d="M5 12H19"/></svg></button></div></div>
+<div id="touch" class="panel"></div>
+<div id="bar"><div id="hint"></div><button id="tiles" class="panel" title="Toggle ceramic detail (T)" hidden>Inspect trencadís</button><nav class="panel" id="park" hidden aria-label="Oceanogràfic views"></nav><nav class="panel" id="nav" aria-label="Jump to a landmark"></nav></div>
+<footer><span>© OpenStreetMap contributors · PNOA © IGN</span><span class="mono" id="alt"></span></footer>
+</div>
+<dialog id="helpbox" class="panel"><div class="row"><h2>Flight controls</h2><button class="square" id="close" aria-label="Close">✕</button></div>
+<dl><dt>Drag</dt><dd>Orbit the focal point</dd><dt>Middle drag / Shift + drag</dt><dd>Pan the view</dd><dt>Right drag / arrows</dt><dd>Look around</dd><dt>Wheel / pinch</dt><dd>Fly forward or back, past the orbit target</dd><dt>W S / A D</dt><dd>Fly forward, back / strafe</dd><dt>Q / E</dt><dd>Descend / climb</dd><dt>Shift</dt><dd>Fly faster</dd><dt>0 / 1–7</dt><dd>Overview / landmarks</dd><dt>T</dt><dd>Inspect trencadís where available</dd><dt>Space / Esc</dt><dd>Play or pause / exit tour</dd><dt>F / H</dt><dd>Fullscreen / hide controls</dd></dl>
+<label class="row" style="margin-bottom:10px">Pan &amp; zoom speed <select id="sensitivity"><option value="1">Precise</option><option value="2.25" selected>Fast</option><option value="3.5">Faster</option></select></label>
+<label class="row">Model detail <select id="quality"><option value="full">Detailed</option><option value="light">Lightweight</option></select></label>
+<p>Try the guided flight, or steer freely through the model. There are no collision barriers. Press 0 to return to the overview.</p>
+<div id="credits">Exterior study in metres. Height is relative to the pools. Geometry, finishes and terrain are approximate.<br>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · ODbL 1.0<br>PNOA © Instituto Geográfico Nacional, Spain.</div></dialog>
+<div id="load"><strong>València</strong><span id="status">Preparing the campus…</span></div>
+<script id="fullData" type="application/octet-stream">@@ciutat@@</script>
+<script id="lightData" type="application/octet-stream">@@ciutat-distant@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),canvas=$('scene');
+function fail(e){$('load').hidden=false;$('status').textContent=e.message||String(e);console.error(e)}
+window.addEventListener('error',e=>fail(e.error||e.message));
+window.addEventListener('unhandledrejection',e=>fail(e.reason));
+@@renderer@@
+@@app@@
+</script></body></html>

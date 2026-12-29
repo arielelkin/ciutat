@@ -1,0 +1,832 @@
+{
+  "raster": "https://www.ign.es/wms-inspire/pnoa-ma?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES=&SRS=EPSG:4326&BBOX=-0.3500,39.448,-0.3420,39.457&WIDTH=2066&HEIGHT=2998&FORMAT=image/jpeg",
+  "sha256": "e96aa79c2338d5270ed4f1760ead2f27e076bec2b330d7028e1210955eef53b8",
+  "credit": "PNOA © Instituto Geográfico Nacional (Spain)",
+  "files": {
+    "oceanografic.glb": {
+      "sha256": "348bb364f0700d44fad82453de8761221096159a810c418538a7a9dad4490882",
+      "observations": [
+        {
+          "feature": "entrance feet",
+          "calibration": false,
+          "pixel": [
+            457,
+            1383
+          ],
+          "reference_m": [
+            646.297,
+            -7.138
+          ],
+          "model_m": [
+            647.823,
+            -5.632
+          ],
+          "residual_m": 2.143
+        },
+        {
+          "feature": "entrance feet",
+          "calibration": false,
+          "pixel": [
+            533,
+            1324
+          ],
+          "reference_m": [
+            652.755,
+            24.273
+          ],
+          "model_m": [
+            653.804,
+            23.765
+          ],
+          "residual_m": 1.166
+        },
+        {
+          "feature": "entrance feet",
+          "calibration": false,
+          "pixel": [
+            551,
+            1422
+          ],
+          "reference_m": [
+            678.551,
+            3.359
+          ],
+          "model_m": [
+            676.273,
+            3.887
+          ],
+          "residual_m": 2.339
+        },
+        {
+          "feature": "entrance crests",
+          "calibration": false,
+          "pixel": [
+            481,
+            1340
+          ],
+          "reference_m": [
+            643.055,
+            8.952
+          ],
+          "model_m": [
+            645.171,
+            10.219
+          ],
+          "residual_m": 2.467
+        },
+        {
+          "feature": "entrance crests",
+          "calibration": false,
+          "pixel": [
+            557,
+            1366
+          ],
+          "reference_m": [
+            667.934,
+            18.839
+          ],
+          "model_m": [
+            668.857,
+            18.141
+          ],
+          "residual_m": 1.157
+        },
+        {
+          "feature": "entrance crests",
+          "calibration": false,
+          "pixel": [
+            510,
+            1422
+          ],
+          "reference_m": [
+            668.17,
+            -5.527
+          ],
+          "model_m": [
+            663.879,
+            -6.334
+          ],
+          "residual_m": 4.365
+        },
+        {
+          "feature": "restaurant crests",
+          "calibration": false,
+          "pixel": [
+            789,
+            1273
+          ],
+          "reference_m": [
+            706.523,
+            92.667
+          ],
+          "model_m": [
+            705.491,
+            92.488
+          ],
+          "residual_m": 1.048
+        },
+        {
+          "feature": "restaurant crests",
+          "calibration": false,
+          "pixel": [
+            751,
+            1234
+          ],
+          "reference_m": [
+            688.449,
+            94.307
+          ],
+          "model_m": [
+            687.988,
+            93.697
+          ],
+          "residual_m": 0.764
+        },
+        {
+          "feature": "restaurant crests",
+          "calibration": false,
+          "pixel": [
+            697,
+            1234
+          ],
+          "reference_m": [
+            674.776,
+            82.604
+          ],
+          "model_m": [
+            674.752,
+            82.171
+          ],
+          "residual_m": 0.434
+        },
+        {
+          "feature": "restaurant crests",
+          "calibration": false,
+          "pixel": [
+            658,
+            1273
+          ],
+          "reference_m": [
+            673.353,
+            64.276
+          ],
+          "model_m": [
+            673.543,
+            64.668
+          ],
+          "residual_m": 0.436
+        },
+        {
+          "feature": "restaurant crests",
+          "calibration": false,
+          "pixel": [
+            658,
+            1327
+          ],
+          "reference_m": [
+            685.056,
+            50.603
+          ],
+          "model_m": [
+            685.069,
+            51.432
+          ],
+          "residual_m": 0.83
+        },
+        {
+          "feature": "restaurant crests",
+          "calibration": false,
+          "pixel": [
+            697,
+            1365
+          ],
+          "reference_m": [
+            703.166,
+            49.433
+          ],
+          "model_m": [
+            702.572,
+            50.223
+          ],
+          "residual_m": 0.989
+        },
+        {
+          "feature": "restaurant crests",
+          "calibration": false,
+          "pixel": [
+            751,
+            1365
+          ],
+          "reference_m": [
+            716.84,
+            61.136
+          ],
+          "model_m": [
+            715.808,
+            61.749
+          ],
+          "residual_m": 1.201
+        },
+        {
+          "feature": "restaurant crests",
+          "calibration": false,
+          "pixel": [
+            789,
+            1327
+          ],
+          "reference_m": [
+            718.226,
+            78.993
+          ],
+          "model_m": [
+            717.017,
+            79.252
+          ],
+          "residual_m": 1.236
+        },
+        {
+          "feature": "aviary centre",
+          "calibration": false,
+          "pixel": [
+            291,
+            1125
+          ],
+          "reference_m": [
+            548.35,
+            22.216
+          ],
+          "model_m": [
+            548.28,
+            22.513
+          ],
+          "residual_m": 0.306
+        },
+        {
+          "feature": "Arctic dome centre",
+          "calibration": false,
+          "pixel": [
+            933,
+            1220
+          ],
+          "reference_m": [
+            731.499,
+            137.294
+          ],
+          "model_m": [
+            731.42,
+            137.51
+          ],
+          "residual_m": 0.23
+        },
+        {
+          "feature": "canopy corners",
+          "calibration": true,
+          "pixel": [
+            1046,
+            1462
+          ],
+          "reference_m": [
+            812.558,
+            100.506
+          ],
+          "model_m": [
+            811.902,
+            100.67
+          ],
+          "residual_m": 0.677
+        },
+        {
+          "feature": "canopy corners",
+          "calibration": true,
+          "pixel": [
+            1088,
+            1439
+          ],
+          "reference_m": [
+            818.208,
+            115.432
+          ],
+          "model_m": [
+            818.674,
+            115.266
+          ],
+          "residual_m": 0.494
+        },
+        {
+          "feature": "canopy corners",
+          "calibration": true,
+          "pixel": [
+            1321,
+            1531
+          ],
+          "reference_m": [
+            897.144,
+            142.633
+          ],
+          "model_m": [
+            897.1,
+            143.01
+          ],
+          "residual_m": 0.379
+        },
+        {
+          "feature": "canopy corners",
+          "calibration": true,
+          "pixel": [
+            1293,
+            1491
+          ],
+          "reference_m": [
+            881.386,
+            146.693
+          ],
+          "model_m": [
+            881.377,
+            146.426
+          ],
+          "residual_m": 0.267
+        },
+        {
+          "feature": "solar panel centres",
+          "calibration": true,
+          "pixel": [
+            1463,
+            1316
+          ],
+          "reference_m": [
+            886.505,
+            227.847
+          ],
+          "model_m": [
+            886.466,
+            227.892
+          ],
+          "residual_m": 0.059
+        },
+        {
+          "feature": "solar panel centres",
+          "calibration": true,
+          "pixel": [
+            1458,
+            1411
+          ],
+          "reference_m": [
+            905.827,
+            202.709
+          ],
+          "model_m": [
+            905.9,
+            202.62
+          ],
+          "residual_m": 0.115
+        },
+        {
+          "feature": "solar panel centres",
+          "calibration": true,
+          "pixel": [
+            1453,
+            1507
+          ],
+          "reference_m": [
+            925.367,
+            177.317
+          ],
+          "model_m": [
+            925.334,
+            177.348
+          ],
+          "residual_m": 0.045
+        }
+      ],
+      "median_m": 0.764,
+      "yaw_pivot": [
+        736.0866654031144,
+        82.14881565359903
+      ],
+      "nonfit_median_m": 1.102,
+      "negative_controls_m": {
+        "shift_3m_best_of_72": 2.87,
+        "yaw_-5deg": 7.83,
+        "yaw_5deg": 7.427
+      },
+      "nonfit_negative_controls_m": {
+        "shift_3m_best_of_72": 2.788,
+        "yaw_-5deg": 5.971,
+        "yaw_5deg": 5.572
+      }
+    },
+    "oceanografic-distant.glb": {
+      "sha256": "1d591b9483556ad585d9d9f038c1ab472dad0e7a9722c50278bd427685cae296",
+      "observations": [
+        {
+          "feature": "entrance feet",
+          "calibration": false,
+          "pixel": [
+            457,
+            1383
+          ],
+          "reference_m": [
+            646.297,
+            -7.138
+          ],
+          "model_m": [
+            647.823,
+            -5.632
+          ],
+          "residual_m": 2.143
+        },
+        {
+          "feature": "entrance feet",
+          "calibration": false,
+          "pixel": [
+            533,
+            1324
+          ],
+          "reference_m": [
+            652.755,
+            24.273
+          ],
+          "model_m": [
+            653.804,
+            23.765
+          ],
+          "residual_m": 1.166
+        },
+        {
+          "feature": "entrance feet",
+          "calibration": false,
+          "pixel": [
+            551,
+            1422
+          ],
+          "reference_m": [
+            678.551,
+            3.359
+          ],
+          "model_m": [
+            676.273,
+            3.887
+          ],
+          "residual_m": 2.339
+        },
+        {
+          "feature": "entrance crests",
+          "calibration": false,
+          "pixel": [
+            481,
+            1340
+          ],
+          "reference_m": [
+            643.055,
+            8.952
+          ],
+          "model_m": [
+            645.14,
+            10.221
+          ],
+          "residual_m": 2.441
+        },
+        {
+          "feature": "entrance crests",
+          "calibration": false,
+          "pixel": [
+            557,
+            1366
+          ],
+          "reference_m": [
+            667.934,
+            18.839
+          ],
+          "model_m": [
+            668.875,
+            18.162
+          ],
+          "residual_m": 1.159
+        },
+        {
+          "feature": "entrance crests",
+          "calibration": false,
+          "pixel": [
+            510,
+            1422
+          ],
+          "reference_m": [
+            668.17,
+            -5.527
+          ],
+          "model_m": [
+            663.885,
+            -6.363
+          ],
+          "residual_m": 4.365
+        },
+        {
+          "feature": "restaurant crests",
+          "calibration": false,
+          "pixel": [
+            789,
+            1273
+          ],
+          "reference_m": [
+            706.523,
+            92.667
+          ],
+          "model_m": [
+            705.49,
+            92.484
+          ],
+          "residual_m": 1.049
+        },
+        {
+          "feature": "restaurant crests",
+          "calibration": false,
+          "pixel": [
+            751,
+            1234
+          ],
+          "reference_m": [
+            688.449,
+            94.307
+          ],
+          "model_m": [
+            687.987,
+            93.692
+          ],
+          "residual_m": 0.768
+        },
+        {
+          "feature": "restaurant crests",
+          "calibration": false,
+          "pixel": [
+            697,
+            1234
+          ],
+          "reference_m": [
+            674.776,
+            82.604
+          ],
+          "model_m": [
+            674.756,
+            82.17
+          ],
+          "residual_m": 0.434
+        },
+        {
+          "feature": "restaurant crests",
+          "calibration": false,
+          "pixel": [
+            658,
+            1273
+          ],
+          "reference_m": [
+            673.353,
+            64.276
+          ],
+          "model_m": [
+            673.548,
+            64.667
+          ],
+          "residual_m": 0.437
+        },
+        {
+          "feature": "restaurant crests",
+          "calibration": false,
+          "pixel": [
+            658,
+            1327
+          ],
+          "reference_m": [
+            685.056,
+            50.603
+          ],
+          "model_m": [
+            685.07,
+            51.436
+          ],
+          "residual_m": 0.834
+        },
+        {
+          "feature": "restaurant crests",
+          "calibration": false,
+          "pixel": [
+            697,
+            1365
+          ],
+          "reference_m": [
+            703.166,
+            49.433
+          ],
+          "model_m": [
+            702.573,
+            50.228
+          ],
+          "residual_m": 0.992
+        },
+        {
+          "feature": "restaurant crests",
+          "calibration": false,
+          "pixel": [
+            751,
+            1365
+          ],
+          "reference_m": [
+            716.84,
+            61.136
+          ],
+          "model_m": [
+            715.804,
+            61.75
+          ],
+          "residual_m": 1.204
+        },
+        {
+          "feature": "restaurant crests",
+          "calibration": false,
+          "pixel": [
+            789,
+            1327
+          ],
+          "reference_m": [
+            718.226,
+            78.993
+          ],
+          "model_m": [
+            717.012,
+            79.253
+          ],
+          "residual_m": 1.241
+        },
+        {
+          "feature": "aviary centre",
+          "calibration": false,
+          "pixel": [
+            291,
+            1125
+          ],
+          "reference_m": [
+            548.35,
+            22.216
+          ],
+          "model_m": [
+            548.28,
+            22.515
+          ],
+          "residual_m": 0.307
+        },
+        {
+          "feature": "Arctic dome centre",
+          "calibration": false,
+          "pixel": [
+            933,
+            1220
+          ],
+          "reference_m": [
+            731.499,
+            137.294
+          ],
+          "model_m": [
+            731.42,
+            137.51
+          ],
+          "residual_m": 0.23
+        },
+        {
+          "feature": "canopy corners",
+          "calibration": true,
+          "pixel": [
+            1046,
+            1462
+          ],
+          "reference_m": [
+            812.558,
+            100.506
+          ],
+          "model_m": [
+            811.902,
+            100.67
+          ],
+          "residual_m": 0.677
+        },
+        {
+          "feature": "canopy corners",
+          "calibration": true,
+          "pixel": [
+            1088,
+            1439
+          ],
+          "reference_m": [
+            818.208,
+            115.432
+          ],
+          "model_m": [
+            818.674,
+            115.266
+          ],
+          "residual_m": 0.494
+        },
+        {
+          "feature": "canopy corners",
+          "calibration": true,
+          "pixel": [
+            1321,
+            1531
+          ],
+          "reference_m": [
+            897.144,
+            142.633
+          ],
+          "model_m": [
+            897.1,
+            143.01
+          ],
+          "residual_m": 0.379
+        },
+        {
+          "feature": "canopy corners",
+          "calibration": true,
+          "pixel": [
+            1293,
+            1491
+          ],
+          "reference_m": [
+            881.386,
+            146.693
+          ],
+          "model_m": [
+            881.377,
+            146.426
+          ],
+          "residual_m": 0.267
+        },
+        {
+          "feature": "solar panel centres",
+          "calibration": true,
+          "pixel": [
+            1463,
+            1316
+          ],
+          "reference_m": [
+            886.505,
+            227.847
+          ],
+          "model_m": [
+            886.466,
+            227.892
+          ],
+          "residual_m": 0.059
+        },
+        {
+          "feature": "solar panel centres",
+          "calibration": true,
+          "pixel": [
+            1458,
+            1411
+          ],
+          "reference_m": [
+            905.827,
+            202.709
+          ],
+          "model_m": [
+            905.9,
+            202.62
+          ],
+          "residual_m": 0.115
+        },
+        {
+          "feature": "solar panel centres",
+          "calibration": true,
+          "pixel": [
+            1453,
+            1507
+          ],
+          "reference_m": [
+            925.367,
+            177.317
+          ],
+          "model_m": [
+            925.334,
+            177.348
+          ],
+          "residual_m": 0.045
+        }
+      ],
+      "median_m": 0.768,
+      "yaw_pivot": [
+        736.0866654031144,
+        82.14881565359903
+      ],
+      "nonfit_median_m": 1.104,
+      "negative_controls_m": {
+        "shift_3m_best_of_72": 2.872,
+        "yaw_-5deg": 7.83,
+        "yaw_5deg": 7.427
+      },
+      "nonfit_negative_controls_m": {
+        "shift_3m_best_of_72": 2.788,
+        "yaw_-5deg": 5.971,
+        "yaw_5deg": 5.573
+      }
+    }
+  },
+  "median_tolerance_m": 2
+}

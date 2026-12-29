@@ -1,0 +1,15 @@
+# L’Àgora · CaixaForum València
+
+Run `blender -b -P agora.py` to recreate the original procedural exterior, GLB and standalone preview. Units are metres. The origin lies at the centre of the plan at plaza level. The long axis is rotated 3.15° counterclockwise from local +Y. Place it in the campus without further rotation. Ground, sky and camera are excluded from the GLB.
+
+## Evidence and modelling choices
+
+- [OpenStreetMap way 37523471](https://www.openstreetmap.org/way/37523471) informs the footprint, orientation and placement. © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright). A pointed lens formed by two circular arcs approximates the roughly 103.3 × 66.2 m mapped envelope.
+- The [architect](https://calatrava.com/projects/agora-ciudad-de-las-artes-y-las-ciencias-valencia.html?image=2&view_mode=overview), [Ciutat](https://cac.es/arquitectura/) and [contractor](https://becsa.es/soluciones/proyectos/el-agora-ciudad-de-las-artes-y-las-ciencias/) give 70 m for the building or fixed roof. The 5 m IGN surface model suggests roughly 68 m above the surroundings. The campus building-height raster peaks around 88 m, in conflict with that evidence. The fixed crest uses 70 m. No moving parasols were modelled.
+- [CERCHA 154, CaixaForum Valencia](https://www.cgate.es/cercha/pdf/154.pdf#page=67) reports 49 structural frames at 2 m spacing, with central span and height of 65 and 68 m. The outer envelope projects beyond the framing. Its exterior prop diameters follow the reported 324–750 mm range. The 49 stations set out the lobby, with exposed props limited to the main roof bays. The glass grid, shoulders, ridge channel, sloping blue trencadís and pointed end caps follow the appearance of the [end elevation](https://commons.wikimedia.org/wiki/File:Ágora,_Ciudad_de_las_Artes_y_las_Ciencias,_Valencia,_España,_2014-06-29,_DD_44.JPG), [roof](https://commons.wikimedia.org/wiki/File:Àgora_06112010.jpg) and [recent exterior](https://commons.wikimedia.org/wiki/File:L%27Àgora_and_Assut_de_l%27Or_bridge_from_the_Turia_gardens,_Valencia.jpg). No image assets are included.
+
+## Checks and limitations
+
+Blender 5.3 round-trip check yielded seven objects and 33,870 triangles. Overall X and Y spans were 67.02 and 103.50 m including trim. Peak height was 70.14 m with the small crown rail. The seal is 10 cm below plaza level and trim extends 15 cm below it. The campus places the plaza at +0.25 m. The precise panel divisions, ridge profile, end-cap folds, support joints and surface colours are estimates. The doors, signage, interior insertions and underground structures are omitted.
+
+The recessed panels close against the end caps with four triangular returns. Run `blender -b -P palau_agora_checks.py` to reimport both GLBs, inspect the embedded source credits and check the Àgora mesh. At 0.1 mm coordinate precision the export has no duplicate triangles. The 80 crown trims are closed solids. Every welded edge has exactly two oppositely directed occurrences. The PNOA comparison data are credited to Instituto Geográfico Nacional (Spain).

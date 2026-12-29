@@ -1,0 +1,11 @@
+{
+  "samples": 105825,
+  "maximum_error_m": 1.7069578170776367,
+  "worst_xy": [
+    969,
+    99
+  ],
+  "over_5cm": 3069,
+  "coping_edges": 914,
+  "coping_open_edges": 914
+}

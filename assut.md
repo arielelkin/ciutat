@@ -1,0 +1,11 @@
+# Pont de l’Assut de l’Or
+
+Run `blender -b --python-exit-code 1 -P assut.py` from the directory containing site.json to rebuild the GLB and the standalone camera view. Use origin (0, 0, 0) in the common [site frame](site.md). The GLB is split into five material groups.
+
+The centreline follows the direction of [OSM way 738978514](https://www.openstreetmap.org/way/738978514). The approaches were compared with [way 738978512](https://www.openstreetmap.org/way/738978512). Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+
+The [municipal description](https://www.valencia.es/cas/actualidad/-/content/mantenimiento-puentes-del-azud-del-oro-y-de-la-exposici%C3%B3n-val%C3%A8ncia) gives 29 stays, a crown 117 m above the road and an approximate 60 m southward offset. The [UPV monitoring study](https://riunet.upv.es/server/api/core/bitstreams/c55bb3b5-ec01-4fc3-bf8f-18eb97ba0305/content#page=37), printed pp. 35–45, gives a more specific 67 m offset in figure 20. The model uses that offset with a 40° tangent at deck level and a vertical tangent at the crown. The report also informs the 160 m span, the 180 m structural section, 72 transverse ribs, 5 m spacing, 26° front stays, four 508 mm back stays, varying box section and 35.5–39.2 m deck width. The [345 m overall approach length](https://puentesvalencia.com/2023/09/15/puente-del-azud-del-oro/) includes the northern viaduct and southern approach.
+
+The pylon uses an original cubic interpolation with tapering polygonal sections. Its exact chainage, taper and stay sockets are estimates. The deck's longitudinal profile, approach piers, colours, kerbs, lane markings and back-stay attachment points are approximate. The deck rises to 9 m above pool zero. Its estimated profile follows [levels.py](levels.py). PNOA data © Instituto Geográfico Nacional, Spain, helped check the broad location and direction. The model is a visual study and does not provide engineering measurements.
+
+The span and bank share the origin and axis from w738978514. The southern bank closes the joint and all pier and mast bases extend to −0.25 m. See the [site review](site-carbon.md).

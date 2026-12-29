@@ -1,0 +1,17 @@
+{
+  "samples": 105826,
+  "maximum_error_m": 0.009904659590957543,
+  "worst_xy": [
+    549,
+    -83
+  ],
+  "over_5cm": 0,
+  "coping_edges": 914,
+  "coping_open_edges": 0,
+  "supports": {
+    "post": 288,
+    "tree": 334,
+    "kiosk": 36
+  },
+  "gaps": []
+}
