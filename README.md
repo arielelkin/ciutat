@@ -1,6 +1,6 @@
 # Ciutat de les Arts i les Ciències · València
 
-[Explore the live model](https://ciutat.arivibes.com/). Run `python viewer/web.py` to build the three public files in `dist/`. Use `bash deploy.sh --dry-run` to check the build and `bash deploy.sh` to publish with the authenticated Cloudflare CLI. Only the HTML page and two compressed models go online.
+[Explore the live model](https://ciutat.arivibes.com/). Run `python viewer/web.py` to build the four public files in `dist/`. Use `bash deploy.sh --dry-run` to check the build and `bash deploy.sh` to publish with the authenticated Cloudflare CLI. Only the HTML page, social preview image and two compressed models go online.
 
 Open **[Valencia.html](Valencia.html)** directly in a modern WebGL 2 browser for an offline guided flight or free exploration. Both models are embedded. Press ? for controls and model detail, 0 to reset, or 1–7 to visit a landmark. Left-drag to orbit, right-drag to look around, and use middle-drag or Shift + left-drag to pan. Scroll, pinch or use + and − to approach the orbit target and continue through it. The default is Fast. Press ? to choose Precise, Fast or Faster for pan and zoom. Press 7 for the Oceanogràfic and choose the entrance, restaurant, aviary or dolphinarium. Press T at the Palau (1), Hemisfèric (2), Umbracle (4) or Àgora (6) to inspect the [trencadís](trencadis.md). This switches to full detail. Press T again to return. After regenerating both GLBs, run `python viewer/build.py` to refresh the single-file viewer.
 

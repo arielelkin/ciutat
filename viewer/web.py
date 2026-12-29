@@ -23,7 +23,8 @@ js=js[:a]+""" const files="""+json.dumps(assets)+""";
 html=html.replace('@@renderer@@',js).replace('@@app@@',(src/'app.js').read_text())
 assert '@@' not in html and 'file:///' not in html
 (site/'index.html').write_text(html)
+(site/'hemisferic.jpg').write_bytes((src/'hemisferic.jpg').read_bytes())
 for p in site.iterdir():
     if re.fullmatch(r'(?:light|full)-[a-f0-9]{14}\.bin',p.name) and p.name not in assets.values():
         p.unlink()
-assert set(p.name for p in site.iterdir())=={'index.html',*assets.values()}, 'Build in a clean dist directory'
+assert set(p.name for p in site.iterdir())=={'index.html','hemisferic.jpg',*assets.values()}, 'Build in a clean dist directory'
