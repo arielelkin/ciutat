@@ -37,11 +37,11 @@ The terrain triangulation now includes the two grade changes 9 m and 15 m north 
 
 [The independent grade check](ocean_grade.py) casts vertical rays into the exported GLB at 1 m spacing across dry ground. It excludes open water, coping and bridge structures. The comparison measures interpolation error against the intended model surface. It does not imply centimetre-level agreement with a survey.
 
-| Measurement | [Initial](ocean_grade_before.json) | [Revised](ocean_grade.json) |
-|---|---:|---:|
-| Dry grid samples | 105,825 | 105,826 |
-| Maximum absolute error | 1.707 m | 0.00991 m |
-| Errors of 5 cm or greater | 3,069 | 0 |
-| Coping boundary edges without returns | 914 | 0 |
+| Measurement | [Exported terrain](ocean_grade.json) |
+|---|---:|
+| Dry grid samples | 105,826 |
+| Maximum absolute error | 0.00991 m |
+| Errors of 5 cm or greater | 0 |
+| Coping boundary edges without returns | 0 |
 
 All 15 basins have 4 cm raised coping. The outside returns meet the terrace and the inside returns continue below the water line. The exported check counts a side face at every boundary edge of the top strips. Ground checks also cover all 334 tree centres, 288 fence and rail post centres, and 36 vertex or centre samples at five kiosk, ticket and service footprints. None of the tested foundations sits above its support. The post and tree positions are regenerated in [ocean_supports.json](ocean_supports.json) with each site build.

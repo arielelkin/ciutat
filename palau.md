@@ -17,8 +17,8 @@ Blender 5.3 round trip on the exported mesh yielded eight objects and 74,600 tri
 
 This exterior study simplifies the western facade, service core, terraces, glazing and miradors. The terrace and shell intersections, lateral openings and mirrored end geometries need comparison with dimensioned elevations or laser survey. The garden and circular windows are schematic. No interior, bridges or site landscaping are included.
 
-## Geometry revision
+## Roof openings and portal geometry
 
 The paired slot bands follow the proportions visible in the PNOA orthophoto (© Instituto Geográfico Nacional). Their centrelines are about 4.29 m apart and the widest band is 1.35 m across. Each band has 58 open bays. Along 30 m of the middle of the roof, 53.67% of vertical samples at y = ±2.1 m hit a blade or slat. At oblique angles the deep reveals mask many openings. The aperture dimensions remain approximate.
 
-The script now calibrates section levels before generating cylindrical details. It checks all four 1.58 m portal radii to within 0.01 mm and tests the smooth lower shell edge for changes of slope at metre intervals. These checks only describe numerical geometry. The standalone GLB contains the source credits. Run `blender -b -P palau_agora_checks.py` to recheck both models and measure the paired roof openings.
+The script calibrates section levels before generating cylindrical details. It checks all four 1.58 m portal radii to within 0.01 mm and tests the smooth lower shell edge for changes of slope at metre intervals. These checks only describe numerical geometry. The standalone GLB contains the source credits. Run `blender -b -P palau_agora_checks.py` to recheck both models and measure the paired roof openings.

@@ -10,7 +10,7 @@ async page=>{
    dirty=true
   },i);
   await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))));
-  await page.screenshot({path:'/home/ariel/repos/ciutat/review/glaze/view'+i+'.png'})
+  await page.screenshot({path:'test-results/glaze/view'+i+'.png'})
  }
  return page.evaluate(()=>{
   $('ui').hidden=false;cam=stopPose(3);const len=angles()[2];

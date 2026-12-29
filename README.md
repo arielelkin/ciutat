@@ -10,7 +10,7 @@ Open **ciutat.blend** for the editable scene or **ciutat.glb** for all seven lan
 
 This is an exterior reconstruction of the [Palau](palau.md), L’Hemisfèric, the [Museu](museu.md), [Umbracle](umbracle.md), [Pont de l’Assut de l’Or](assut.md), [Àgora](agora.md) and [Oceanogràfic](oceanografic.md) with its [park and pools](ocean_site.md). The campus includes reflecting pools, paths and part of the Pont de Montolivet. The surroundings are cropped. Access routes, plantings, support details and materials are illustrative. No interior, underground level, animated mechanism or engineering use is intended.
 
-See [current changes](UPDATES.md), [historical Carbon review and decisions](CARBON.md), [earlier review](REVIEW.md) and [elevation checks](levels.md). Open **ciutat-distant.glb** for the lighter campus. It substitutes the Palau, Hemisfèric, Museu, Umbracle and Oceanogràfic architecture at their original origins. The site supplies shared walls at the Umbracle and Assut bridge.
+See [elevations and uncertainty](levels.md) for the height estimates and their limits. Open **ciutat-distant.glb** for the lighter campus. It substitutes the Palau, Hemisfèric, Museu, Umbracle and Oceanogràfic architecture at their original origins. The site supplies shared walls at the Umbracle and Assut bridge.
 
 ## Rebuild with Blender 5.3
 

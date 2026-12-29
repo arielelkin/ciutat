@@ -38,6 +38,8 @@ The final count includes 15 basins in the central area, two at the Àgora and th
 
 The raised esplanade, a 19-bay arcade and mapped roads extend west past the Palau. The plan follows PNOA aerial imagery with approximate curved frontage, bay spacing and retaining profiles. Road and path polygons are partitioned by a constrained triangulation. Elevations are adjusted by [levels.py](levels.py) before export. See [levels.md](levels.md) for the comparison. The underside of Montolivet closes at 1.2 m below the deck. Run `blender -b --python-exit-code 1 -P site_check.py` to check the 28 pier heads and scan horizontal surfaces in site.glb for positive-area overlaps closer than 2 cm. This test excludes inclined surfaces and geometry belonging to other landmarks.
 
-See [site review and checks](site-carbon.md) for updated junctions, the +0.25 m Àgora plaza, stair aprons and the Assut landing.
+[Site probes](site_probe.py) check the stair aprons and the Assut landing against the exported geometry. The [sample results](site_after.json) cover the joint where the bridge and bank share a 39.2 m cross section. The Àgora plaza sits 0.25 m above pool level.
 
-See [current changes](UPDATES.md) for the additional OSM extract, the Montolivet median and the eastern carriageways.
+The Montolivet median follows OSM way 738981357. The model omits the stair wall and structural semi-arches described in the [bridge reference](https://puentesvalencia.com/2023/09/15/puente-de-monteolivete-ii/) because their profiles and positions remain uncertain.
+
+Both carriageways of Carrer d’Eduardo Primo Yúfera follow ways 143066563 and 437056169 from the [eastern map extract](https://api.openstreetmap.org/api/0.6/map?bbox=-0.3521,39.4518,-0.3491,39.4542) © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL 1.0.

@@ -19,9 +19,9 @@ The [manufacturer’s size catalogue](https://www.trencadis.es/en/catalogue/size
 
 A single seamless square contains 1,290 pieces, including 458 triangles and 832 quadrilaterals. The generator scatters points with a minimum spacing, triangulates periodic copies, removes selected diagonals and keeps the intersections sharp to avoid blobs of grout. The edges wrap through the image boundary. Colour, relief and tilt vary by shard. All of this runs once when baking the maps. No individual tiles are meshed or generated during navigation.
 
-Each surface uses the same 1.75 m repeat. The [bake log](review/glaze/maps.log) measures fragment widths after subtracting a 1.1 mm inset from each side of the joint. The width of each convex shard is its mean caliper width over all directions, equal to perimeter divided by π. The median is 65.2 mm and the 10th and 90th percentiles are 47.6 and 78.4 mm. Individual fragments vary. The [wrap test](review/glaze/seams.log) compares transitions across the image edges with those within each map.
+Each surface uses the same 1.75 m repeat. The [texture generator](trencadis_tiles.py) measures fragment widths after subtracting a 1.1 mm inset from each side of the joint. The width of each convex shard is its mean caliper width over all directions, equal to perimeter divided by π. The median is 65.2 mm and the 10th and 90th percentiles are 47.6 and 78.4 mm. Individual fragments vary. The [wrap test](viewer/test/seams.py) compares transitions across the image edges with those within each map.
 
-The portable GLBs use single-sided ceramic materials. The viewer and editable Blender scenes show plain linings on reverse faces. The [inspection rays](review/glaze/rays.log) hit the outward-facing sides at all four presets.
+The portable GLBs use single-sided ceramic materials. The viewer and editable Blender scenes show plain linings on reverse faces. The [inspection rays](viewer/test/rays.py) hit the outward-facing sides at all four presets.
 
 The five 1024 × 1024 PNGs are embedded. The coloured maps use sRGB. `trencadis-normal.png` is linear tangent-space data. Use repeat sampling on `TEXCOORD_0` with mipmaps. Derive tangents from the UVs where the renderer requires them. The glazed material is dielectric, with roughness 0.31. Distant variants use an average colour. Àgora shares its detailed GLB across both scenes.
 
@@ -49,12 +49,12 @@ The three 120° charts meet on meridians at 0°, 120° and 240° measured from l
 
 The validation script compares both endpoint UVs across coincident 3D edges after reimporting glTF data. It measures the singular values of the UV Jacobian in a local orthonormal surface basis for all 6,048 triangles. The scale values include the 1.75 m repeat. Anisotropy is the ratio of larger to smaller singular value. A value of 1 indicates undistorted shape.
 
-| Dome metric | Previous chart | Three charts |
-|---|---:|---:|
-| Total UV seam length | 111.387 m | 72.480 m |
-| Horizontal UV seam length | 99.307 m | 0 m |
-| Min–max directional scale | 0.7669–1.3164 | 0.9505–1.1774 |
-| Median anisotropy | 1.1224 | 1.0730 |
-| Maximum anisotropy | 1.7165 | 1.1966 |
+| Dome metric | Three charts |
+|---|---:|
+| Total UV seam length | 72.480 m |
+| Horizontal UV seam length | 0 m |
+| Min–max directional scale | 0.9505–1.1774 |
+| Median anisotropy | 1.0730 |
+| Maximum anisotropy | 1.1966 |
 
 The check rejects additional seams, a displaced meridian, any horizontal seam, anisotropy of 1.25 or more, and directional scale outside 0.90–1.20. The distant asset retains its average-colour material.

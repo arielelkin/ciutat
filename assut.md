@@ -8,4 +8,4 @@ The [municipal description](https://www.valencia.es/cas/actualidad/-/content/man
 
 The pylon uses an original cubic interpolation with tapering polygonal sections. Its exact chainage, taper and stay sockets are estimates. The deck's longitudinal profile, approach piers, colours, kerbs, lane markings and back-stay attachment points are approximate. The deck rises to 9 m above pool zero. Its estimated profile follows [levels.py](levels.py). PNOA data © Instituto Geográfico Nacional, Spain, helped check the broad location and direction. The model is a visual study and does not provide engineering measurements.
 
-The span and bank share the origin and axis from w738978514. The southern bank closes the joint and all pier and mast bases extend to −0.25 m. See the [site review](site-carbon.md).
+The span and bank share the origin and axis from w738978514. The southern bank closes the joint and all pier and mast bases extend to −0.25 m. The bearing block beneath the four back stays is approximate. The model omits the buried foundation. See the [site checks](site.md#western-extension-and-verification).
