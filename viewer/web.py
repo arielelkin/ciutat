@@ -17,10 +17,10 @@ a=js.index(" const packed=$(")
 b=js.index(" const n=new DataView(file)",a)
 js=js[:a]+""" const files="""+json.dumps(assets)+""";
  const response=await fetch(files[detail]);
- if(!response.ok)throw Error('Model unavailable. Reload to try again.');
+ if(!response.ok)throw Error(tr('Model unavailable. Reload to try again.'));
  const file=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
 """+js[b:]
-html=html.replace('@@renderer@@',js).replace('@@app@@',(src/'app.js').read_text())
+html=html.replace('@@renderer@@',js).replace('@@locale@@',(src/'locale.js').read_text()).replace('@@app@@',(src/'app.js').read_text())
 assert '@@' not in html and 'file:///' not in html
 (site/'index.html').write_text(html)
 (site/'hemisferic.jpg').write_bytes((src/'hemisferic.jpg').read_bytes())

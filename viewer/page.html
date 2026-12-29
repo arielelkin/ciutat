@@ -28,7 +28,7 @@ nav{padding:5px;max-width:95vw;pointer-events:auto;overflow:auto;scrollbar-width
 footer{bottom:9px;font-size:11px;font-weight:500;text-shadow:0 1px 3px #002f49aa}.mono{font-variant-numeric:tabular-nums;letter-spacing:1px}
 #side{position:absolute;right:2.6%;top:46%;transform:translateY(-42%);flex-direction:column;display:flex;gap:9px;align-items:center}
 #side .panel{border-radius:22px}#compass{position:relative;width:49px;height:49px;padding:0;border-radius:50%}#needle{position:absolute;inset:0;display:grid;place-items:center}#needle svg{height:39px;width:28px}
-#helpbox{color:#eefafc;width:min(420px,92vw);padding:24px;background:#0e3041f7;border-radius:24px;user-select:text;max-height:88dvh}dialog::backdrop{background:#061a2b66;backdrop-filter:blur(6px)}h2{font-size:21px;font-weight:550;letter-spacing:-.5px;margin:0 auto 0 0}
+dialog.panel{color:#eefafc;width:min(420px,92vw);padding:24px;background:#0e3041f7;border-radius:24px;user-select:text;max-height:88dvh}dialog::backdrop{background:#061a2b66;backdrop-filter:blur(6px)}h2{font-size:21px;font-weight:550;letter-spacing:-.5px;margin:0 auto 0 0}
 #helpbox p{color:#c4dbe2;font-size:13px;line-height:1.55}dl{display:grid;grid-template-columns:1fr 1.35fr;gap:12px 6px;font-size:13px;margin:18px 0}dd{margin:0;color:#d4eaee}dt{font-weight:600;color:#aeefd9}select{color:white;background:#143f51;padding:8px;border:1px solid #53707c;border-radius:8px;margin-left:auto}a{color:#a7f2de}#credits{border-top:1px solid #ffffff2b;margin-top:18px;padding-top:14px;font-size:11px;color:#bccfd7;line-height:1.6}
 #load{position:fixed;inset:0;display:grid;place-content:center;background:linear-gradient(155deg,#143e51,#0c2836);text-align:center;z-index:4;padding:30px}#load strong{font-size:28px;font-weight:500;letter-spacing:-1px}#status{margin-top:14px;color:#adf2dc;max-width:430px}#track{position:absolute;left:0;top:0;width:100%;height:4px}#progress{height:100%;background:#a5f8db;width:0}#touch{display:none}
 [hidden]{display:none!important}
@@ -39,6 +39,19 @@ footer{bottom:9px;font-size:11px;font-weight:500;text-shadow:0 1px 3px #002f49aa
 #tiles{font-size:12px;min-height:34px;background:#113547e8;color:#dafff1}#tiles:hover{background:#1b5264}#park{border-radius:15px}#park button{font-size:12px;padding:0 12px;min-height:32px}
 @media(max-width:650px){#park button{font-size:10px;padding:0 6px}#touch{bottom:193px}}
 @media(max-height:500px){#park button{min-height:28px}#touch{bottom:115px}}
+#sourcebox{width:min(460px,92vw);font-size:14px;line-height:1.65}
+#sourcebox summary{margin-top:16px;cursor:pointer;color:#aeefd9;font-weight:600}
+#sourcebox h3{margin:18px 0 3px;color:#fff;font-size:14px}
+#sourcebox a{text-underline-offset:3px}
+#sourcebox p{font-size:13px;margin-bottom:0}
+dialog.panel{overflow:auto;overscroll-behavior:contain}
+footer{bottom:max(5px,env(safe-area-inset-bottom))}
+#sources{min-height:32px;font-size:12px;padding:0 12px;gap:5px}
+#sources span:first-child{font-size:16px}
+#bar{bottom:max(44px,calc(39px + env(safe-area-inset-bottom)))}
+@media(max-height:500px){footer{display:flex;top:66px;bottom:auto;right:auto}#alt{display:none}#bar{bottom:9px}}
+@media(max-width:650px){#tour{padding:0 10px;gap:5px}.title{max-width:155px}dialog.panel{padding:16px}#alt{letter-spacing:0}}
+@media(max-width:365px){#tour svg{display:none}.title{font-size:14px;max-width:132px}}
 </style>
 </head>
 <body><canvas id="scene" aria-label="Interactive 3D model of the City of Arts and Sciences" tabindex="0"></canvas>
@@ -49,14 +62,28 @@ footer{bottom:9px;font-size:11px;font-weight:500;text-shadow:0 1px 3px #002f49aa
 <div id="side"><button class="panel" id="compass" aria-label="Face north" title="Face north"><div id="needle"><svg viewBox="0 0 28 40" stroke="none"><text x="14" y="10" font-size="10" font-weight="700" fill="#fff" text-anchor="middle" stroke="none">N</text><path d="M14 13L20 25L14 23L8 25Z" fill="#a5ffde" stroke="none"/><path d="M14 34L20 25L14 23L8 25Z" fill="#809ba8" stroke="none"/></svg></div></button><div class="panel"><button class="square" id="plus" title="Move closer" aria-label="Move closer"><svg viewBox="0 0 24 24"><path d="M5 12H19M12 5V19"/></svg></button><button class="square" id="minus" title="Move back" aria-label="Move back"><svg viewBox="0 0 24 24"><path d="M5 12H19"/></svg></button></div></div>
 <div id="touch" class="panel"></div>
 <div id="bar"><div id="hint"></div><button id="tiles" class="panel" title="Toggle ceramic detail (T)" hidden>Inspect trencadís</button><nav class="panel" id="park" hidden aria-label="Oceanogràfic views"></nav><nav class="panel" id="nav" aria-label="Jump to a landmark"></nav></div>
-<footer><span>© OpenStreetMap contributors · PNOA © IGN</span><span class="mono" id="alt"></span></footer>
+<footer><button id="sources" class="panel" aria-haspopup="dialog" aria-controls="sourcebox" title="Sources and credits"><span aria-hidden="true">©</span><span>Sources</span></button><span class="mono" id="alt"></span></footer>
 </div>
-<dialog id="helpbox" class="panel"><div class="row"><h2>Flight controls</h2><button class="square" id="close" aria-label="Close">✕</button></div>
+<dialog id="helpbox" class="panel" aria-labelledby="helpTitle"><div class="row"><h2 id="helpTitle">Flight controls</h2><button class="square" id="close" aria-label="Close">✕</button></div>
 <dl><dt>Drag</dt><dd>Orbit the focal point</dd><dt>Middle drag / Shift + drag</dt><dd>Pan the view</dd><dt>Right drag / arrows</dt><dd>Look around</dd><dt>Wheel / pinch</dt><dd>Fly forward or back, past the orbit target</dd><dt>W S / A D</dt><dd>Fly forward, back / strafe</dd><dt>Q / E</dt><dd>Descend / climb</dd><dt>Shift</dt><dd>Fly faster</dd><dt>0 / 1–7</dt><dd>Overview / landmarks</dd><dt>T</dt><dd>Inspect trencadís where available</dd><dt>Space / Esc</dt><dd>Play or pause / exit tour</dd><dt>F / H</dt><dd>Fullscreen / hide controls</dd></dl>
 <label class="row" style="margin-bottom:10px">Pan &amp; zoom speed <select id="sensitivity"><option value="1">Precise</option><option value="2.25" selected>Fast</option><option value="3.5">Faster</option></select></label>
 <label class="row">Model detail <select id="quality"><option value="full">Detailed</option><option value="light">Lightweight</option></select></label>
 <p>Try the guided flight, or steer freely through the model. There are no collision barriers. Press 0 to return to the overview.</p>
-<div id="credits">Exterior study in metres. Height is relative to the pools. Geometry, finishes and terrain are approximate.<br>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · ODbL 1.0<br>PNOA © Instituto Geográfico Nacional, Spain.</div></dialog>
+</dialog>
+<dialog id="sourcebox" class="panel" aria-labelledby="sourcesTitle">
+<div class="row"><h2 id="sourcesTitle">Sources and credits</h2><button class="square" id="closeSources" aria-label="Close">✕</button></div>
+<h3>Map data</h3>
+© <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a target="_blank" rel="noopener" href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a>
+<h3>Aerial imagery and elevation</h3>
+<a target="_blank" rel="noopener" href="https://pnoa.ign.es/">PNOA</a> © <a target="_blank" rel="noopener" href="https://centrodedescargas.cnig.es/CentroDescargas/">Instituto Geográfico Nacional (IGN)</a>
+<h3>Architecture and dimensions</h3>
+<a target="_blank" rel="noopener" href="https://cac.es/arquitectura/">Ciutat de les Arts i les Ciències</a> · <a target="_blank" rel="noopener" href="https://www.lesarts.com/en/the-building-and-how-to-get-there/">Les Arts</a> · <a target="_blank" rel="noopener" href="https://www.valencia.es/cas/actualidad/-/content/mantenimiento-puentes-del-azud-del-oro-y-de-la-exposici%C3%B3n-val%C3%A8ncia">Ajuntament de València</a> · <a target="_blank" rel="noopener" href="https://riunet.upv.es/handle/10251/31662">F. J. Sanchis Sampedro (UPV)</a> · <a target="_blank" rel="noopener" href="https://calatrava.com/projects/agora-ciudad-de-las-artes-y-las-ciencias-valencia.html">Santiago Calatrava</a>
+<h3>Ceramic finishes</h3>
+<a target="_blank" rel="noopener" href="https://www.trencadis.es/en/catalogue/sizes/">Trencadís Innovación</a> · <a target="_blank" rel="noopener" href="https://crisan.es/producto/trencadis/">Crisan</a>
+<details><summary>Further references</summary>
+<a href="https://becsa.es/soluciones/proyectos/el-agora-ciudad-de-las-artes-y-las-ciencias/" target="_blank" rel="noopener">Becsa</a> · <a href="https://informesdelaconstruccion.revistas.csic.es/index.php/informesdelaconstruccion/article/download/688/773/1228" target="_blank" rel="noopener">Informes de la Construcción</a> · <a href="https://media.ohla-group.com/wp-content/uploads/2022/11/17135520/Tecno-35-Septiembre-1999.-LHemisferic.-Valencia.pdf#page=23" target="_blank" rel="noopener">TECNO 35</a> · <a href="https://puentesvalencia.com/2023/09/15/puente-del-azud-del-oro/" target="_blank" rel="noopener">Puentes de Valencia 1</a> · <a href="https://puentesvalencia.com/2023/09/15/puente-de-monteolivete-ii/" target="_blank" rel="noopener">Puentes de Valencia 2</a> · <a href="https://valenciaplaza.com/valenciaplaza/a-vueltas-con-el-trencadis" target="_blank" rel="noopener">Valencia Plaza</a> · <a href="https://via-arquitectura.net/09/09-068.htm" target="_blank" rel="noopener">VIA arquitectura</a> · <a href="https://wohnmobil-reiseblog.de/valencia-umbracle.html" target="_blank" rel="noopener">Wohnmobil-Reiseblog</a> · <a href="https://www.cgate.es/cercha/pdf/154.pdf#page=67" target="_blank" rel="noopener">CERCHA 154</a> · <a href="https://commons.wikimedia.org/wiki/File:Palacio_de_las_Artes_Reina_Sof%C3%ADa_en_atardecer.jpg" target="_blank" rel="noopener">Wikimedia Commons 1</a> · <a href="https://commons.wikimedia.org/wiki/File:El_Palau_de_les_Arts_Reina_Sof%C3%ADa,_Valencia_-_Jan_2007.jpg" target="_blank" rel="noopener">Wikimedia Commons 2</a> · <a href="https://commons.wikimedia.org/wiki/File:Ágora,_Ciudad_de_las_Artes_y_las_Ciencias,_Valencia,_España,_2014-06-29,_DD_44.JPG" target="_blank" rel="noopener">Wikimedia Commons 3</a> · <a href="https://commons.wikimedia.org/wiki/File:Àgora_06112010.jpg" target="_blank" rel="noopener">Wikimedia Commons 4</a> · <a href="https://commons.wikimedia.org/wiki/File:L%27Àgora_and_Assut_de_l%27Or_bridge_from_the_Turia_gardens,_Valencia.jpg" target="_blank" rel="noopener">Wikimedia Commons 5</a></details>
+<p id="credits">Exterior study in metres. Height is relative to the pools. Geometry, finishes and terrain are approximate.</p>
+</dialog>
 <div id="load"><strong>València</strong><span id="status">Preparing the campus…</span></div>
 <script id="fullData" type="application/octet-stream">@@ciutat@@</script>
 <script id="lightData" type="application/octet-stream">@@ciutat-distant@@</script>
@@ -66,6 +93,7 @@ const $=id=>document.getElementById(id),canvas=$('scene');
 function fail(e){$('load').hidden=false;$('status').textContent=e.message||String(e);console.error(e)}
 window.addEventListener('error',e=>fail(e.error||e.message));
 window.addEventListener('unhandledrejection',e=>fail(e.reason));
+@@locale@@
 @@renderer@@
 @@app@@
 </script></body></html>

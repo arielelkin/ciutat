@@ -36,7 +36,9 @@ function hint(text,delay=4000){
  if(delay)hintTimer=setTimeout(()=>$('hint').style.opacity=0,delay)
 }
 const svg=d=>'<svg aria-hidden="true" viewBox="0 0 26 23"><path d="'+d+'"/></svg>';
-places.forEach(([name,eye,at,path],i)=>{
+places.forEach((place,i)=>{
+ place[0]=tr(place[0]);
+ const [name,eye,at,path]=place;
  const btn=document.createElement('button');btn.innerHTML=svg(path)+name;if(i>7)btn.textContent=name;
  btn.title=i>7?name:name+' ('+i+')';btn.onclick=()=>jump(i);$(i>7?'park':'nav').append(btn);
 });
@@ -50,7 +52,7 @@ const details={
 let closeup=false;
 function mark(i){
  closeup=false;
- $('tiles').hidden=!(i in details);$('tiles').textContent='Inspect trencadís';
+ $('tiles').hidden=!(i in details);$('tiles').textContent=tr('Inspect trencadís');
 
  selected=i;
  for(const [k,b] of [...$('nav').children].entries())b.setAttribute('aria-current',k===Math.min(i,7));
@@ -59,7 +61,7 @@ function mark(i){
  if(i>=0){const nav=$('nav'),btn=nav.children[Math.min(i,7)];nav.scrollTo({left:btn.offsetLeft+(btn.offsetWidth-nav.clientWidth)/2,behavior:'smooth'})}
 }
 function tourButton(){
- $('tour').innerHTML=svg(playing?'M6 4H11V19H6ZM15 4H20V19H15Z':'M7 3L22 11.5L7 20Z')+(playing?'Pause':flight?.auto?'Resume':'Start tour');
+ $('tour').innerHTML=svg(playing?'M6 4H11V19H6ZM15 4H20V19H15Z':'M7 3L22 11.5L7 20Z')+tr(playing?'Pause':flight?.auto?'Resume':'Start tour');
 }
 function stop(){
  flight=null;playing=false;elapsed=0;$('progress').style.width='0';tourButton()
@@ -72,7 +74,7 @@ function journey(i,auto=false){
  if(Math.max(cam.eye[0],to.eye[0])>390&&Math.min(cam.eye[0],to.eye[0])<400)lift=Math.max(lift,144);
  if(i>=7 && cam.eye[0]>490 && i!==7)lift=Math.max(22,Math.min(70,distance*.3));
  flight={from:cam,to,i,auto,duration,lift};elapsed=0;dirty=true;
- if(auto)hint(i===0?'Return to overview':(i>7?'Oceanogràfic':i+' / 7')+'   ·   '+places[i][0],0);
+ if(auto)hint(i===0?tr('Return to overview'):(i>7?'Oceanogràfic':i+' / 7')+'   ·   '+places[i][0],0);
  else if(matchMedia('(prefers-reduced-motion: reduce)').matches){cam=to;flight=null}
 }
 function jump(i){stop();journey(i);hint(places[i][0],1800)}
@@ -82,7 +84,7 @@ async function inspect(){
  stop();if($('quality').value!=='full')await start('full');closeup=true;
  const [eye,at]=details[selected];
  cam={eye:eye.slice(),at:at.slice()};dirty=true;
- $('tiles').textContent='Back to '+places[selected][0];
+ $('tiles').textContent=tr('Back to ')+places[selected][0];
  hint('Trencadís   ·   '+places[selected][0],2400)
 }
 $('tiles').onclick=inspect;
@@ -104,7 +106,7 @@ function animate(dt){
   const u=clamp((elapsed-duration)/dwell,0,1),v=u*u*(3-2*u);
   if(t===1&&i)cam={eye:mix(to.eye,ends[i][0],v),at:mix(to.at,ends[i][1],v)};
   $('progress').style.width=(100*(route.indexOf(i)+Math.min(1,elapsed/(duration+(i?dwell:0))))/route.length)+'%';
-  if(i===0&&t===1){stop();hint('Tour complete')}
+  if(i===0&&t===1){stop();hint(tr('Tour complete'))}
   else if(u===1)journey(route[route.indexOf(i)+1],true)
  }else if(t===1)flight=null;
 }
@@ -185,7 +187,7 @@ function tick(t){
   const moving=!!active||t<rest;
   if(dirty||moving||wasMoving){
    render(zoomFrame(t),moving);dirty=false;wasMoving=moving;
-   $('alt').textContent=Math.round(cam.eye[1])+' m above pools';
+   $('alt').textContent=Math.round(cam.eye[1])+tr(' m above pools');
    $('needle').style.transform='rotate('+(-40.56-angles()[0]*180/Math.PI)+'deg)';
   }
  }
@@ -221,18 +223,24 @@ $('plus').onclick=()=>zoom(.81**sensitivity());
 $('minus').onclick=()=>zoom(.81**-sensitivity());
 $('compass').onclick=()=>rotate(-40.56*Math.PI/180-angles()[0],0,true);
 $('tour').onclick=toggleTour;
-$('help').onclick=()=>{if(playing)toggleTour();keys.clear();$('helpbox').showModal()};
-$('close').onclick=()=>$('helpbox').close();
-$('helpbox').onclick=e=>{if(e.target===$('helpbox')&&!e.target.matches(':hover'))e.target.close()};
-$('full').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>hint('Fullscreen unavailable'))};
+for(const [button,box,close] of [['help','helpbox','close'],['sources','sourcebox','closeSources']]){
+ const dialog=$(box);
+ $(button).onclick=()=>{if(playing)toggleTour();keys.clear();dialog.showModal()};
+ $(close).onclick=()=>dialog.close();
+ dialog.onclick=e=>{
+  const r=dialog.getBoundingClientRect();
+  if(e.target===dialog&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))dialog.close();
+ };
+}
+$('full').onclick=()=>{(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>hint(tr('Fullscreen unavailable')))};
 if(!document.fullscreenEnabled)$('full').hidden=true;
 for(let [letter,symbol,label] of [['Q','−','Descend'],['W','↑','Forward'],['E','+','Climb'],['A','←','Left'],['S','↓','Back'],['D','→','Right']]){
- const b=document.createElement('button');b.textContent=symbol;b.setAttribute('aria-label',label);
+ const b=document.createElement('button');b.textContent=symbol;b.setAttribute('aria-label',tr(label));
  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys.add('Key'+letter)};
  b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>keys.delete('Key'+letter);$('touch').append(b)
 }
 window.onkeydown=e=>{
- if(busy||$('helpbox').open||e.metaKey||e.ctrlKey||e.altKey||!loaded)return;
+ if(busy||$('sourcebox').open||$('helpbox').open||e.metaKey||e.ctrlKey||e.altKey||!loaded)return;
  const code=e.code;
  if(/^(Key[WASDQE]|Arrow(Up|Down|Left|Right)|Shift(Left|Right))$/.test(code)){e.preventDefault();keys.add(code);return}
  if(e.repeat)return;
@@ -242,7 +250,7 @@ window.onkeydown=e=>{
  if(code==='KeyF'&&document.fullscreenEnabled)$('full').click();
  if(code==='KeyH'||(code==='Escape'&&hidden)){$('ui').hidden=hidden=!hidden}
  if(code==='Slash')$('help').click();
- if(code==='Escape'){stop();hint('Free flight')}
+ if(code==='Escape'){stop();hint(tr('Free flight'))}
 };
 window.onkeyup=e=>keys.delete(e.code);
 window.onblur=()=>{keys.clear();pointers.clear();if(playing)toggleTour()};
@@ -251,7 +259,7 @@ window.onresize=()=>{
  if(!flight&&selected===0&&portrait!==(innerWidth<innerHeight)&&cam.eye[1]>300)cam=overview();
  portrait=innerWidth<innerHeight;dirty=true;
 };
-canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail(Error('Graphics context lost. Reload the page to resume.'))});
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail(Error(tr('Graphics context lost. Reload the page to resume.')))});
 async function start(detail){
  if(busy)return;
  $('quality').disabled=true;
@@ -261,7 +269,7 @@ async function start(detail){
  if(detail==='light'&&closeup)jump(selected);
  dirty=true;
  render(cam,false);$('load').hidden=true;
- hint(coarse?'Drag to orbit · Pinch to zoom · Hold arrows to fly':'Drag to orbit   ·   Shift + drag to pan   ·   Scroll to zoom   ·   WASD to fly',8500)
+ hint(coarse?tr('Drag to orbit · Pinch to zoom · Hold arrows to fly'):tr('Drag to orbit   ·   Shift + drag to pan   ·   Scroll to zoom   ·   WASD to fly'),8500)
 }
 $('quality').onchange=e=>start(e.target.value);
 tourButton();mark(0);requestAnimationFrame(tick);

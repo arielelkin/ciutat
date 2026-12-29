@@ -8,5 +8,5 @@ for name in ['ciutat','ciutat-distant']:
     data=(root/(name+'.glb')).read_bytes()
     template=template.replace('@@'+name+'@@',base64.b64encode(gzip.compress(data,compresslevel=3,mtime=0)).decode())
 out=root/'Valencia.html'
-out.write_text(template.replace('@@renderer@@',(src/'renderer.js').read_text()).replace('@@app@@',(src/'app.js').read_text()))
+out.write_text(template.replace('@@renderer@@',(src/'renderer.js').read_text()).replace('@@locale@@',(src/'locale.js').read_text()).replace('@@app@@',(src/'app.js').read_text()))
 print(out,out.stat().st_size)

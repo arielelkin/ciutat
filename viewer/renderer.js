@@ -2,7 +2,7 @@ const add=(a,b)=>a.map((v,i)=>v+b[i]), sub=(a,b)=>a.map((v,i)=>v-b[i]), mul=(a,s
 const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0), cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
 const norm=a=>mul(a,1/(Math.hypot(...a)||1)), mix=(a,b,t)=>add(a,mul(sub(b,a),t)), clamp=(v,l,h)=>Math.max(l,Math.min(v,h));
 const gl=canvas.getContext('webgl2',{alpha:false,antialias:true,powerPreference:'high-performance'});
-if(!gl)throw Error('WebGL 2 is unavailable. Open this file in a current browser with hardware acceleration enabled.');
+if(!gl)throw Error(tr('WebGL 2 is unavailable. Open this file in a current browser with hardware acceleration enabled.'));
 const g=gl,up=[0,1,0],sun=norm([-0.38,0.84,0.5]);
 const slow=/swiftshader|llvmpipe/i.test(g.getExtension('WEBGL_debug_renderer_info')?g.getParameter(37446):'');
 const S=Math.min(slow?2048:4096,g.getParameter(g.MAX_TEXTURE_SIZE));
@@ -149,7 +149,7 @@ function target(width,height){
   mirrorTex[i]=tex(mw,mh,false);mirrorFB[i]=g.createFramebuffer();g.bindFramebuffer(g.FRAMEBUFFER,mirrorFB[i]);
   g.framebufferTexture2D(g.FRAMEBUFFER,g.COLOR_ATTACHMENT0,g.TEXTURE_2D,mirrorTex[i],0);
   g.framebufferRenderbuffer(g.FRAMEBUFFER,g.DEPTH_ATTACHMENT,g.RENDERBUFFER,mirrorDepth);
-  if(g.checkFramebufferStatus(g.FRAMEBUFFER)!==g.FRAMEBUFFER_COMPLETE)throw Error('Reflection buffer unavailable');
+  if(g.checkFramebufferStatus(g.FRAMEBUFFER)!==g.FRAMEBUFFER_COMPLETE)throw Error(tr('Reflection buffer unavailable'));
  }
 }
 function draw(d,p){
@@ -160,7 +160,7 @@ function bake(){
   g.activeTexture(g.TEXTURE0);shadowTex=tex(S,S,true);shadowFB=g.createFramebuffer();g.bindFramebuffer(g.FRAMEBUFFER,shadowFB);
   g.framebufferTexture2D(g.FRAMEBUFFER,g.DEPTH_ATTACHMENT,g.TEXTURE_2D,shadowTex,0);
   g.drawBuffers([g.NONE]);g.readBuffer(g.NONE);
-  if(g.checkFramebufferStatus(g.FRAMEBUFFER)!==g.FRAMEBUFFER_COMPLETE)throw Error('Shadow buffer unavailable');
+  if(g.checkFramebufferStatus(g.FRAMEBUFFER)!==g.FRAMEBUFFER_COMPLETE)throw Error(tr('Shadow buffer unavailable'));
  }
  g.bindFramebuffer(g.FRAMEBUFFER,shadowFB);g.viewport(0,0,S,S);g.enable(g.DEPTH_TEST);g.clear(g.DEPTH_BUFFER_BIT);
  g.useProgram(shade.p);g.uniform3fv(shade.sun,sun);g.enable(g.POLYGON_OFFSET_FILL);g.polygonOffset(1.3,1.8);
@@ -195,13 +195,13 @@ async function loadModel(detail){
   return a;
  }
  for(const node of doc.nodes){
-  if(node.rotation||node.scale||node.matrix)throw Error('This viewer expects translation-only campus nodes.');
+  if(node.rotation||node.scale||node.matrix)throw Error(tr('This viewer expects translation-only campus nodes.'));
   for(const p of doc.meshes[node.mesh].primitives){
    const vao=g.createVertexArray();g.bindVertexArray(vao);
    upload(p.attributes.POSITION,0);upload(p.attributes.NORMAL,1);
    const idx=upload(p.indices,-1),m=doc.materials[p.material],s=m.pbrMetallicRoughness;
    if(p.attributes.TEXCOORD_0!==undefined)upload(p.attributes.TEXCOORD_0,2);
-   else if(s.baseColorTexture||m.normalTexture)throw Error('Missing UV coordinates on '+m.name);
+   else if(s.baseColorTexture||m.normalTexture)throw Error(tr('Missing UV coordinates on ')+m.name);
    draws.push({vao,name:node.name,tile:lookup(s.baseColorTexture),relief:lookup(m.normalTexture),strength:m.normalTexture?.scale??1,count:idx.count,type:idx.componentType,offset:node.translation||[0,0,0],color:s.baseColorFactor||[1,1,1,1],surf:[s.metallicFactor??1,s.roughnessFactor??1],water:['Reflecting basins','Lago vivo','Ocean pools'].includes(m.name),park:/^ocean/.test(node.name)});
   }
  }
